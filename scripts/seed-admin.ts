@@ -21,7 +21,7 @@ async function seedAdmin(): Promise<void> {
   await client.connect();
 
   try {
-    const db = client.db();
+    const db = client.db("eco-cycle");
     const userCollection = db.collection("user");
 
     const existing = await userCollection.findOne({ email: adminEmail });

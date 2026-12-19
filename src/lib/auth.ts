@@ -26,7 +26,7 @@ if (process.env.NODE_ENV !== "production") {
   globalForMongo.__ecoCycleMongoClient = mongoClient;
 }
 
-export const db = mongoClient.db();
+export const db = mongoClient.db("eco-cycle");
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
