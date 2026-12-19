@@ -1,27 +1,23 @@
 import { requireRole } from "@/lib/require-role";
-import { LogoutButton } from "@/components/shared/logout-button";
 
 export default async function AdminDashboardPage() {
   const { session, role } = await requireRole("ADMIN");
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Admin Dashboard</h1>
-          <p className="text-sm text-muted-foreground">
-            Signed in as {session.user.name} ({session.user.email})
-          </p>
-        </div>
-        <LogoutButton />
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">Admin Dashboard</h1>
+        <p className="text-sm text-muted-foreground">
+          Signed in as {session.user.name} ({session.user.email})
+        </p>
       </div>
 
       <div className="rounded-xl border bg-card p-6 space-y-2">
         <p className="text-sm font-medium">Role: {role}</p>
         <p className="text-sm text-muted-foreground">
-          Placeholder page for Slice 1 auth and role guard verification.
+          Use the sidebar to manage waste categories, service areas, recycling centers, and operators.
         </p>
       </div>
-    </main>
+    </div>
   );
 }

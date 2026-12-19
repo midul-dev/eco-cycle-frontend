@@ -1,7 +1,18 @@
 import type { ReactNode } from "react";
+import { AdminShell } from "@/components/layout/admin-shell";
 import { requireRole } from "@/lib/require-role";
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
-  await requireRole("ADMIN");
-  return <div className="min-h-screen bg-muted/30">{children}</div>;
+  const { session } = await requireRole("ADMIN");
+
+  return (
+    <AdminShell
+      user={{
+        name: session.user.name,
+        email: session.user.email,
+      }}
+    >
+      {children}
+    </AdminShell>
+  );
 }
