@@ -17,6 +17,7 @@ import {
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/components/shared/logout-button";
+import { NotificationBell } from "@/components/shared/NotificationBell";
 
 interface AdminShellProps {
   user: {
@@ -124,6 +125,7 @@ export function AdminShell({ user, children }: AdminShellProps) {
           </div>
 
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium leading-none">{user.name}</p>
               <p className="text-xs text-muted-foreground mt-1">{user.email}</p>

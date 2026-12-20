@@ -35,11 +35,20 @@ export interface CollectionRequestItem {
   };
 }
 
+export interface UserSummary {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+}
+
 export interface CollectionRequest {
   _id: string;
   requestNumber: string;
   customerId: string;
   operatorId: string | null;
+  customer?: UserSummary | null;
+  operator?: UserSummary | null;
   serviceAreaId: PopulatedServiceArea | string;
   pickupAddress: string;
   preferredDate: string;
@@ -70,6 +79,13 @@ export const REQUEST_STATUS_OPTIONS: RequestStatus[] = [
   "COMPLETED",
   "REJECTED",
   "CANCELLED",
+];
+
+export const PAYMENT_STATUS_OPTIONS: PaymentStatus[] = [
+  "UNPAID",
+  "PENDING",
+  "PAID",
+  "FAILED",
 ];
 
 export const REQUEST_TIMELINE_STEPS: RequestStatus[] = [

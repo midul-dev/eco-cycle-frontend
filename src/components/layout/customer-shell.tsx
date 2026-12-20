@@ -16,6 +16,7 @@ import {
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/components/shared/logout-button";
+import { NotificationBell } from "@/components/shared/NotificationBell";
 
 interface CustomerShellProps {
   user: {
@@ -123,6 +124,7 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
           </div>
 
           <div className="flex items-center gap-3">
+            <NotificationBell />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium leading-none">{user.name}</p>
               <p className="mt-1 text-xs text-muted-foreground">{user.email}</p>
