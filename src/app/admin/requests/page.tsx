@@ -634,6 +634,43 @@ export default function AdminRequestsPage() {
                     </span>
                   </div>
                 </div>
+
+                {detailTarget.items.some(
+                  (item) => item.recycling?.processingStatus === "PROCESSED",
+                ) ? (
+                  <div className="rounded-lg border overflow-hidden">
+                    <div className="border-b bg-muted/30 px-4 py-2 text-xs font-semibold">
+                      Recycling Summary
+                    </div>
+                    <div className="divide-y">
+                      {detailTarget.items
+                        .filter((item) => item.recycling?.processingStatus === "PROCESSED")
+                        .map((item) => (
+                          <div
+                            key={item.categoryId}
+                            className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs"
+                          >
+                            <div>
+                              <p className="font-medium">{item.categoryName}</p>
+                              {item.recycling?.processingNotes ? (
+                                <p className="text-muted-foreground">
+                                  {item.recycling.processingNotes}
+                                </p>
+                              ) : null}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800 border border-emerald-200">
+                                Recycled: {item.recycling?.recyclableWeightKg ?? 0} kg
+                              </span>
+                              <span className="rounded bg-zinc-100 px-2 py-0.5 font-medium text-zinc-700 border border-zinc-200">
+                                Non-Rec.: {item.recycling?.nonRecyclableWeightKg ?? 0} kg
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                ) : null}
               </div>
 
               <DialogFooter showCloseButton />

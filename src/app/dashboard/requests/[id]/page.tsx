@@ -364,6 +364,42 @@ export default function RequestDetailPage() {
         </div>
       </div>
 
+      {/* Recycling Summary */}
+      {request.items.some((item) => item.recycling?.processingStatus === "PROCESSED") ? (
+        <div className="rounded-xl border bg-card overflow-hidden">
+          <div className="border-b px-5 py-3.5">
+            <h2 className="text-sm font-semibold">Recycling Summary</h2>
+          </div>
+          <div className="divide-y">
+            {request.items
+              .filter((item) => item.recycling?.processingStatus === "PROCESSED")
+              .map((item) => (
+                <div
+                  key={item.categoryId}
+                  className="flex flex-col gap-2 px-5 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div>
+                    <p className="font-medium">{item.categoryName}</p>
+                    {item.recycling?.processingNotes ? (
+                      <p className="text-xs text-muted-foreground">
+                        {item.recycling.processingNotes}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 text-xs">
+                    <span className="rounded-md bg-emerald-50 px-2.5 py-1 font-medium text-emerald-800 border border-emerald-200">
+                      Recycled: {item.recycling?.recyclableWeightKg ?? 0} kg
+                    </span>
+                    <span className="rounded-md bg-zinc-100 px-2.5 py-1 font-medium text-zinc-700 border border-zinc-200">
+                      Non-Recyclable: {item.recycling?.nonRecyclableWeightKg ?? 0} kg
+                    </span>
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      ) : null}
+
       <AlertDialog open={cancelOpen} onOpenChange={setCancelOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
