@@ -1,7 +1,18 @@
 import type { ReactNode } from "react";
+import { CustomerShell } from "@/components/layout/customer-shell";
 import { requireRole } from "@/lib/require-role";
 
 export default async function CustomerLayout({ children }: { children: ReactNode }) {
-  await requireRole("CUSTOMER");
-  return <div className="min-h-screen bg-muted/30">{children}</div>;
+  const { session } = await requireRole("CUSTOMER");
+
+  return (
+    <CustomerShell
+      user={{
+        name: session.user.name,
+        email: session.user.email,
+      }}
+    >
+      {children}
+    </CustomerShell>
+  );
 }
