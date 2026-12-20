@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Ban, Check, XCircle } from "lucide-react";
+import { ArrowLeft, Ban, Check, CreditCard, Loader2, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -47,6 +47,7 @@ export default function RequestDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   const fetchRequest = useCallback(async () => {
     setLoading(true);
@@ -79,6 +80,21 @@ export default function RequestDetailPage() {
       toast.error(err instanceof Error ? err.message : "Failed to cancel request");
     } finally {
       setCancelling(false);
+    }
+  }
+
+  async function handlePayNow() {
+    if (!request) return;
+    setPaying(true);
+    try {
+      const res = await apiFetch<{ url: string; sessionId: string }>("/payments/checkout", {
+        method: "POST",
+        body: JSON.stringify({ requestId: request._id }),
+      });
+      window.location.href = res.data.url;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to start checkout");
+      setPaying(false);
     }
   }
 
@@ -115,6 +131,8 @@ export default function RequestDetailPage() {
   }
 
   const canCancel = CANCELLABLE_REQUEST_STATUSES.has(request.requestStatus);
+  const canPay =
+    request.requestStatus === "AWAITING_PAYMENT" && request.paymentStatus !== "PAID";
   const currentStepIndex = REQUEST_TIMELINE_STEPS.indexOf(request.requestStatus);
   const isTerminalClosed =
     request.requestStatus === "CANCELLED" || request.requestStatus === "REJECTED";
@@ -150,17 +168,40 @@ export default function RequestDetailPage() {
           </p>
         </div>
 
-        {canCancel ? (
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => setCancelOpen(true)}
-            className="w-fit"
-          >
-            <Ban className="size-4" />
-            Cancel Request
-          </Button>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          {canPay ? (
+            <Button
+              size="sm"
+              className="bg-emerald-700 text-white hover:bg-emerald-800 w-fit"
+              onClick={() => void handlePayNow()}
+              disabled={paying}
+            >
+              {paying ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Redirecting...
+                </>
+              ) : (
+                <>
+                  <CreditCard className="size-4" />
+                  {request.paymentStatus === "FAILED" ? "Retry Payment" : "Pay Now"}
+                </>
+              )}
+            </Button>
+          ) : null}
+
+          {canCancel ? (
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => setCancelOpen(true)}
+              className="w-fit"
+            >
+              <Ban className="size-4" />
+              Cancel Request
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       {/* Status Timeline */}
