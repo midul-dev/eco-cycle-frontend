@@ -92,7 +92,10 @@ export default function AdminAreasPage() {
   }, []);
 
   useEffect(() => {
-    void fetchAreas();
+    const timer = setTimeout(() => {
+      void fetchAreas();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchAreas]);
 
   function openCreate() {

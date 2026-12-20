@@ -93,7 +93,10 @@ export default function AdminRecyclingCentersPage() {
   }, []);
 
   useEffect(() => {
-    void fetchCenters();
+    const timer = setTimeout(() => {
+      void fetchCenters();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchCenters]);
 
   function openCreate() {

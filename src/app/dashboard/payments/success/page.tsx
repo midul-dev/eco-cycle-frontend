@@ -57,7 +57,10 @@ function PaymentSuccessContent() {
   }, [sessionId]);
 
   useEffect(() => {
-    void verify();
+    const timer = setTimeout(() => {
+      void verify();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [verify]);
 
   if (loading) {

@@ -63,7 +63,10 @@ export default function RequestDetailPage() {
   }, [requestId]);
 
   useEffect(() => {
-    void fetchRequest();
+    const timer = setTimeout(() => {
+      void fetchRequest();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchRequest]);
 
   async function handleCancel() {

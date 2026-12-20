@@ -68,7 +68,10 @@ export default function OperatorRequestsPage() {
   }, [debouncedSearch, statusFilter, page]);
 
   useEffect(() => {
-    void fetchRequests();
+    const timer = setTimeout(() => {
+      void fetchRequests();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchRequests]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_LIMIT));

@@ -35,7 +35,10 @@ export function useActiveCategories() {
   }, []);
 
   useEffect(() => {
-    void refetch();
+    const timer = setTimeout(() => {
+      void refetch();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [refetch]);
 
   return { categories, loading, error, refetch };

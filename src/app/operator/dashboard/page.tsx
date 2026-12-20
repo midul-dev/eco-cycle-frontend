@@ -58,7 +58,10 @@ export default function OperatorDashboardPage() {
   }, []);
 
   useEffect(() => {
-    void fetchAnalytics();
+    const timer = setTimeout(() => {
+      void fetchAnalytics();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchAnalytics]);
 
   const cards = data

@@ -138,11 +138,17 @@ export default function AdminRequestsPage() {
   }, []);
 
   useEffect(() => {
-    void fetchRequests();
+    const timer = setTimeout(() => {
+      void fetchRequests();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchRequests]);
 
   useEffect(() => {
-    void fetchOperators();
+    const timer = setTimeout(() => {
+      void fetchOperators();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchOperators]);
 
   const activeOperators = useMemo(

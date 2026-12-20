@@ -100,7 +100,10 @@ export default function AdminOperatorsPage() {
   }, []);
 
   useEffect(() => {
-    void fetchOperators();
+    const timer = setTimeout(() => {
+      void fetchOperators();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchOperators]);
 
   function openCreate() {

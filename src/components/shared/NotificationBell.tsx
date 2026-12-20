@@ -63,7 +63,10 @@ export function NotificationBell() {
   }, []);
 
   useEffect(() => {
-    void fetchNotifications(false);
+    const timer = setTimeout(() => {
+      void fetchNotifications(false);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchNotifications]);
 
   function handleOpenChange(nextOpen: boolean) {

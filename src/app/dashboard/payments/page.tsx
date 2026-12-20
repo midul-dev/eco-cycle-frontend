@@ -71,7 +71,10 @@ export default function PaymentHistoryPage() {
   }, [page]);
 
   useEffect(() => {
-    void fetchPayments();
+    const timer = setTimeout(() => {
+      void fetchPayments();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchPayments]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_LIMIT));
