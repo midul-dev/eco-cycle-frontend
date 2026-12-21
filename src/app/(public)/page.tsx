@@ -11,7 +11,6 @@ import {
   Recycle,
   Scale,
   ShieldCheck,
-  Sparkles,
   Truck,
 } from "lucide-react";
 import Link from "next/link";
@@ -172,62 +171,80 @@ export default function HomePage() {
   return (
     <div className="bg-[#f7f8f5]">
       {/* 1. Hero Section */}
-      <section className="border-b border-[#e4e9e4] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="space-y-6 lg:col-span-6"
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="min-w-0 space-y-6 lg:col-span-6"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-[#edf3ee] px-3 py-1 text-xs font-medium text-emerald-900">
-                <Sparkles className="size-3.5 text-emerald-700" />
-                Smart waste pickup &amp; verified recycling
-              </div>
+              <p className="text-sm font-medium text-muted-foreground">
+                Doorstep waste pickup and recycling
+              </p>
 
-              <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-[#11221a] sm:text-5xl lg:text-[3.5rem]">
-                Cleaner pickups. Traceable recycling.
+              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
+                Doorstep pickups with weight-verified recycling
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[#4f6258] sm:text-lg">
-                Book doorstep collection for household recyclables, pay strictly by verified
-                weight, and follow every kilogram from your curb to partner recycling centers.
+              <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">
+                Schedule collection for household recyclables, pay strictly by actual weighed
+                kilograms, and track every load through sorting at partner recycling centers.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Button
                   size="lg"
-                  className="h-11 bg-emerald-700 px-6 text-white hover:bg-emerald-800"
+                  className="h-11 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   nativeButton={false}
                   render={<Link href={pickupHref} />}
                 >
-                  Request Waste Pickup
-                  <ArrowRight className="size-4" />
+                  Request waste pickup
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-11 border-[#cfd9d0] px-6 text-[#1a2e24]"
+                  className="h-11 rounded-lg border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   nativeButton={false}
                   render={<Link href="/services" />}
                 >
-                  Explore Services
+                  Explore services
                 </Button>
               </div>
+
+              <dl className="grid grid-cols-3 gap-4 border-t border-border pt-6">
+                <div className="min-w-0 space-y-1">
+                  <dt className="text-xs text-muted-foreground">Workflow</dt>
+                  <dd className="text-sm font-semibold tabular-nums text-foreground">
+                    5 stages
+                  </dd>
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <dt className="text-xs text-muted-foreground">Billing</dt>
+                  <dd className="text-sm font-semibold tabular-nums text-foreground">
+                    Per kg rate
+                  </dd>
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <dt className="text-xs text-muted-foreground">Payments</dt>
+                  <dd className="text-sm font-semibold text-foreground">Stripe</dd>
+                </div>
+              </dl>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="lg:col-span-6"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="min-w-0 lg:col-span-6"
             >
-              <div className="relative overflow-hidden rounded-2xl border border-[#dfe6df] bg-[#edf3ee] shadow-sm">
+              <div className="overflow-hidden rounded-xl border border-border bg-muted">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/hero-recycling.jpg"
-                  alt="Modern neighborhood waste collection and sorted recycling bins"
+                  alt="Modern neighborhood waste collection van and sorted recycling bins"
                   className="aspect-[16/10] w-full object-cover"
                 />
               </div>
