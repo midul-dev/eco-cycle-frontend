@@ -15,17 +15,15 @@ const betterAuthUrl = (
   "http://localhost:3000"
 ).replace(/\/+$/, "");
 
+
+
 const globalForMongo = globalThis as typeof globalThis & {
-  __ecoCycleMongoClient?: MongoClient;
+  mongoClient?: MongoClient;
 };
 
 export const mongoClient =
-  globalForMongo.__ecoCycleMongoClient ??
-  new MongoClient(mongoUri, {
-    serverSelectionTimeoutMS: 10000,
-  });
-
-globalForMongo.__ecoCycleMongoClient = mongoClient;
+  globalForMongo.mongoClient ?? new MongoClient(mongoUri, { family: 4 });
+globalForMongo.mongoClient = mongoClient;
 
 export const db = mongoClient.db("eco-cycle");
 
