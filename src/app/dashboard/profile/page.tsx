@@ -141,69 +141,80 @@ export default function CustomerProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Profile Settings</h1>
-        <p className="text-sm text-muted-foreground">
+      <div className="min-w-0">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Profile settings
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Update your display name, phone number, and profile photo.
         </p>
       </div>
 
       {error ? (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 flex items-center justify-between gap-4">
-          <p className="text-sm text-destructive">{error}</p>
-          <Button variant="outline" size="sm" onClick={() => void fetchProfile()}>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-4">
+          <p className="text-sm text-red-700">{error}</p>
+          <Button
+            variant="outline"
+            className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 hover:bg-red-100"
+            onClick={() => void fetchProfile()}
+          >
             Retry
           </Button>
         </div>
       ) : null}
 
       {loading ? (
-        <div className="rounded-2xl border bg-card p-6 space-y-5">
+        <div className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6">
           <div className="flex items-center gap-4">
-            <Skeleton className="size-16 rounded-full" />
+            <Skeleton className="size-16 shrink-0 rounded-full" />
             <div className="space-y-2">
               <Skeleton className="h-4 w-32" />
-              <Skeleton className="h-8 w-28" />
+              <Skeleton className="h-10 w-32 rounded-lg" />
             </div>
           </div>
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-10 w-full" />
+          <div className="space-y-4 border-t border-border pt-6">
+            <Skeleton className="h-10 w-full rounded-lg" />
+            <Skeleton className="h-10 w-full rounded-lg" />
+            <Skeleton className="h-10 w-full rounded-lg" />
+          </div>
         </div>
       ) : profile ? (
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="rounded-2xl border bg-card p-6 space-y-5"
+          className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6"
           noValidate
         >
           <div className="flex flex-wrap items-center gap-4">
-            <Avatar className="size-16">
+            <Avatar className="size-16 shrink-0">
               {watchedImage ? (
                 <AvatarImage src={watchedImage} alt={watchedName || profile.name} />
               ) : null}
-              <AvatarFallback className="bg-emerald-100 text-emerald-800 text-lg font-semibold">
+              <AvatarFallback className="bg-muted text-lg font-medium text-foreground">
                 {getInitials(watchedName || profile.name)}
               </AvatarFallback>
             </Avatar>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2">
-                <p className="font-medium">{profile.name}</p>
-                <Badge variant="outline" className="bg-emerald-50 text-emerald-800 border-emerald-200">
+            <div className="min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="truncate font-semibold text-foreground">{profile.name}</p>
+                <Badge
+                  variant="outline"
+                  className="rounded-md border-border bg-muted px-2 py-0.5 text-xs font-medium text-foreground"
+                >
                   {profile.role}
                 </Badge>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Label
                   htmlFor="profile-photo-upload"
-                  className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border bg-background px-3 text-xs font-medium hover:bg-muted"
+                  className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   {uploading ? (
-                    <Loader2 className="size-3.5 animate-spin" />
+                    <Loader2 className="size-4 animate-spin text-muted-foreground" strokeWidth={1.75} />
                   ) : (
-                    <ImagePlus className="size-3.5" />
+                    <ImagePlus className="size-4 text-muted-foreground" strokeWidth={1.75} />
                   )}
-                  {uploading ? "Uploading..." : "Upload Photo"}
+                  {uploading ? "Uploading..." : "Upload photo"}
                 </Label>
                 <input
                   id="profile-photo-upload"
@@ -217,7 +228,7 @@ export default function CustomerProfilePage() {
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
+                    className="h-10 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-destructive"
                     onClick={() => form.setValue("image", "")}
                   >
                     Remove
@@ -228,45 +239,63 @@ export default function CustomerProfilePage() {
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-email">Email (read-only)</Label>
-            <Input id="profile-email" value={profile.email} disabled />
+          <div className="space-y-4 border-t border-border pt-6">
+            <div className="space-y-1.5">
+              <Label htmlFor="profile-email" className="text-sm font-medium text-foreground">
+                Email (read-only)
+              </Label>
+              <Input
+                id="profile-email"
+                value={profile.email}
+                disabled
+                className="h-10 rounded-lg border-border bg-muted text-muted-foreground"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="profile-name" className="text-sm font-medium text-foreground">
+                Full name
+              </Label>
+              <Input
+                id="profile-name"
+                className="h-10 rounded-lg border-input bg-card"
+                {...form.register("name")}
+              />
+              {form.formState.errors.name ? (
+                <p className="text-xs text-destructive">{form.formState.errors.name.message}</p>
+              ) : null}
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="profile-phone" className="text-sm font-medium text-foreground">
+                Phone number
+              </Label>
+              <Input
+                id="profile-phone"
+                type="tel"
+                placeholder="+8801XXXXXXXXX"
+                className="h-10 rounded-lg border-input bg-card tabular-nums"
+                {...form.register("phone")}
+              />
+              {form.formState.errors.phone ? (
+                <p className="text-xs text-destructive">{form.formState.errors.phone.message}</p>
+              ) : null}
+            </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-name">Full Name</Label>
-            <Input id="profile-name" {...form.register("name")} />
-            {form.formState.errors.name ? (
-              <p className="text-xs text-destructive">{form.formState.errors.name.message}</p>
-            ) : null}
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="profile-phone">Phone Number</Label>
-            <Input
-              id="profile-phone"
-              type="tel"
-              placeholder="+8801XXXXXXXXX"
-              {...form.register("phone")}
-            />
-            {form.formState.errors.phone ? (
-              <p className="text-xs text-destructive">{form.formState.errors.phone.message}</p>
-            ) : null}
-          </div>
-
-          <div className="flex justify-end pt-2">
+          <div className="flex justify-end border-t border-border pt-5">
             <Button
               type="submit"
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               disabled={form.formState.isSubmitting || uploading}
             >
               {form.formState.isSubmitting ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
                   Saving...
                 </>
               ) : (
-                "Save Changes"
+                "Save changes"
               )}
             </Button>
           </div>
