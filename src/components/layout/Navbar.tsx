@@ -29,9 +29,9 @@ import { getDashboardPathByRole, normalizeRole } from "@/lib/roles";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/services", label: "Services" },
+  { href: "/services", label: "Our Services" },
   { href: "/waste-categories", label: "Categories" },
+  { href: "/about", label: "About Us" },
 ];
 
 function getInitials(name?: string | null): string {
