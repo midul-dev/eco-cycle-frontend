@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { CategoryDetailsDialog } from "@/components/shared/category-details-dialog";
@@ -178,19 +179,20 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="min-w-0 space-y-6 lg:col-span-6"
+              className="min-w-0 space-y-6 lg:col-span-5"
             >
-              <p className="text-sm font-medium text-muted-foreground">
-                Doorstep waste pickup and recycling
-              </p>
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+                <Recycle className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+                <span className="truncate">Doorstep waste pickup and recycling</span>
+              </div>
 
               <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
                 Doorstep pickups with weight-verified recycling
               </h1>
 
-              <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">
+              <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground">
                 Schedule collection for household recyclables, pay strictly by actual weighed
-                kilograms, and track every load through sorting at partner recycling centers.
+                kilograms, and track every load to partner recycling centers.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -214,7 +216,7 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              <dl className="grid grid-cols-3 gap-4 border-t border-border pt-6">
+              <dl className="grid grid-cols-3 gap-3 border-t border-border pt-6 sm:gap-4">
                 <div className="min-w-0 space-y-1">
                   <dt className="text-xs text-muted-foreground">Workflow</dt>
                   <dd className="text-sm font-semibold tabular-nums text-foreground">
@@ -238,15 +240,22 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="min-w-0 lg:col-span-6"
+              className="min-w-0 lg:col-span-7"
             >
-              <div className="overflow-hidden rounded-xl border border-border bg-muted">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative overflow-hidden rounded-xl border border-border bg-muted">
+                <Image
                   src="/images/hero-recycling.jpg"
-                  alt="Modern neighborhood waste collection van and sorted recycling bins"
-                  className="aspect-[16/10] w-full object-cover"
+                  alt="Eco Cycle waste collection truck and operators sorting household recycling bins"
+                  width={2688}
+                  height={1512}
+                  priority
+                  sizes="(min-width: 1024px) 640px, 100vw"
+                  className="block h-auto w-full object-cover"
                 />
+                <div className="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-900 backdrop-blur-sm sm:bottom-4 sm:left-4">
+                  <Scale className="size-4 shrink-0 text-slate-600" strokeWidth={1.75} />
+                  <span className="truncate">Weighed on pickup · Verified per kg</span>
+                </div>
               </div>
             </motion.div>
           </div>
