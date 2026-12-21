@@ -29,9 +29,9 @@ import { getDashboardPathByRole, normalizeRole } from "@/lib/roles";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Our Services" },
+  { href: "/services", label: "Our services" },
   { href: "/waste-categories", label: "Categories" },
-  { href: "/about", label: "About Us" },
+  { href: "/about", label: "About" },
 ];
 
 function getInitials(name?: string | null): string {
@@ -59,19 +59,19 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#e4e9e4] bg-white/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-card">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 shrink-0 font-semibold tracking-tight text-[#11221a]"
+          className="flex shrink-0 items-center gap-2 rounded-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-700 text-white">
-            <Leaf className="size-4" />
+          <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <Leaf className="size-4" strokeWidth={1.75} />
           </span>
-          <span className="text-[17px]">Eco Cycle</span>
+          <span className="text-base font-semibold">Eco Cycle</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -80,10 +80,10 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap",
+                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   isActive
-                    ? "bg-[#edf3ee] text-emerald-800"
-                    : "text-[#42544b] hover:bg-[#f4f7f4] hover:text-[#11221a]",
+                    ? "bg-muted text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 {link.label}
@@ -92,19 +92,19 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           {isPending ? (
-            <Skeleton className="h-9 w-36 rounded-lg" />
+            <Skeleton className="h-10 w-36 rounded-lg" />
           ) : user ? (
             <>
               <Button
                 variant="outline"
                 size="sm"
-                className="h-9 border-emerald-200 text-emerald-800 hover:bg-emerald-50"
+                className="h-10 rounded-lg border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 nativeButton={false}
                 render={<Link href={dashboardHref} />}
               >
-                <LayoutDashboard className="size-4" />
+                <LayoutDashboard className="size-4 text-muted-foreground" strokeWidth={1.75} />
                 Dashboard
               </Button>
 
@@ -113,58 +113,55 @@ export function Navbar() {
                   render={
                     <button
                       type="button"
-                      className="flex items-center gap-2 rounded-full border border-[#dde4dd] bg-white py-1 pl-1 pr-2.5 text-sm font-medium text-[#11221a] transition-colors hover:bg-[#f4f7f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40"
+                      className="flex h-10 items-center gap-2 rounded-lg border border-border bg-card pl-1.5 pr-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     />
                   }
                 >
                   <Avatar size="sm" className="size-7">
                     {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
-                    <AvatarFallback className="bg-emerald-100 text-emerald-800 text-xs font-semibold">
+                    <AvatarFallback className="bg-muted text-xs font-medium text-foreground">
                       {getInitials(user.name)}
                     </AvatarFallback>
                   </Avatar>
                   <span className="max-w-28 truncate">{user.name}</span>
-                  <ChevronDown className="size-3.5 text-muted-foreground" />
+                  <ChevronDown className="size-4 text-muted-foreground" strokeWidth={1.75} />
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-52">
+                <DropdownMenuContent align="end" className="w-56 border border-border shadow-sm">
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="font-normal">
-                      <p className="text-sm font-medium text-foreground truncate">{user.name}</p>
-                      <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                      <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
+                      <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                     </DropdownMenuLabel>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem render={<Link href={profileHref} />}>
-                    <User className="size-4" />
+                    <User className="size-4 text-muted-foreground" strokeWidth={1.75} />
                     Profile
                   </DropdownMenuItem>
                   <DropdownMenuItem render={<Link href={dashboardHref} />}>
-                    <LayoutDashboard className="size-4" />
+                    <LayoutDashboard className="size-4 text-muted-foreground" strokeWidth={1.75} />
                     Dashboard
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive" onClick={() => void handleLogout()}>
-                    <LogOut className="size-4" />
-                    Logout
+                    <LogOut className="size-4" strokeWidth={1.75} />
+                    Log out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
           ) : (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-9 text-[#1f3329]"
-                nativeButton={false}
-                render={<Link href="/login" />}
+              <Link
+                href="/login"
+                className="rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                Login
-              </Button>
+                Log in
+              </Link>
               <Button
                 size="sm"
-                className="h-9 bg-emerald-700 text-white hover:bg-emerald-800"
+                className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                 nativeButton={false}
                 render={<Link href="/register" />}
               >
@@ -179,26 +176,26 @@ export function Navbar() {
             render={
               <Button
                 variant="outline"
-                size="icon-sm"
-                className="md:hidden border-[#dde4dd]"
+                size="icon"
+                className="size-10 rounded-lg border-border bg-card text-foreground hover:bg-muted md:hidden"
                 aria-label="Open navigation menu"
               />
             }
           >
-            <Menu className="size-4" />
+            <Menu className="size-4" strokeWidth={1.75} />
           </SheetTrigger>
 
-          <SheetContent side="right" className="w-[85vw] max-w-xs p-0 flex flex-col">
-            <SheetHeader className="border-b px-5 py-4">
-              <SheetTitle className="flex items-center gap-2 text-[#11221a]">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-700 text-white">
-                  <Leaf className="size-3.5" />
+          <SheetContent side="right" className="flex w-[85vw] max-w-xs flex-col border-l border-border p-0">
+            <SheetHeader className="border-b border-border px-5 py-4">
+              <SheetTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                  <Leaf className="size-4" strokeWidth={1.75} />
                 </span>
                 Eco Cycle
               </SheetTitle>
             </SheetHeader>
 
-            <nav className="flex-1 space-y-1 p-3" aria-label="Mobile Navigation">
+            <nav className="flex-1 space-y-1 p-4" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -208,10 +205,10 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "block rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
+                      "flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       isActive
-                        ? "bg-[#edf3ee] text-emerald-800"
-                        : "text-[#35483f] hover:bg-[#f4f7f4]",
+                        ? "bg-muted text-foreground"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >
                     {link.label}
@@ -220,61 +217,61 @@ export function Navbar() {
               })}
             </nav>
 
-            <div className="border-t p-4 space-y-2.5">
+            <div className="space-y-2 border-t border-border p-4">
               {isPending ? (
                 <Skeleton className="h-10 w-full rounded-lg" />
               ) : user ? (
                 <>
-                  <div className="flex items-center gap-3 rounded-lg bg-[#f4f7f4] p-2.5">
+                  <div className="flex items-center gap-3 rounded-lg bg-muted p-3">
                     <Avatar size="default">
                       {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
-                      <AvatarFallback className="bg-emerald-100 text-emerald-800 text-xs font-semibold">
+                      <AvatarFallback className="bg-card text-xs font-medium text-foreground">
                         {getInitials(user.name)}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0">
-                      <p className="text-sm font-medium truncate text-[#11221a]">{user.name}</p>
-                      <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+                      <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
+                      <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                     </div>
                   </div>
                   <Button
-                    className="w-full h-9 bg-emerald-700 text-white hover:bg-emerald-800"
+                    className="h-10 w-full rounded-lg bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90"
                     nativeButton={false}
                     render={<Link href={dashboardHref} onClick={() => setMobileOpen(false)} />}
                   >
-                    <LayoutDashboard className="size-4" />
+                    <LayoutDashboard className="size-4" strokeWidth={1.75} />
                     Dashboard
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full h-9"
+                    className="h-10 w-full rounded-lg border-border bg-card text-sm font-medium text-foreground hover:bg-muted"
                     nativeButton={false}
                     render={<Link href={profileHref} onClick={() => setMobileOpen(false)} />}
                   >
-                    <User className="size-4" />
+                    <User className="size-4 text-muted-foreground" strokeWidth={1.75} />
                     Profile
                   </Button>
                   <Button
                     variant="ghost"
-                    className="w-full h-9 text-destructive hover:text-destructive"
+                    className="h-10 w-full rounded-lg text-sm font-medium text-destructive hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => void handleLogout()}
                   >
-                    <LogOut className="size-4" />
-                    Logout
+                    <LogOut className="size-4" strokeWidth={1.75} />
+                    Log out
                   </Button>
                 </>
               ) : (
                 <div className="grid gap-2">
                   <Button
                     variant="outline"
-                    className="w-full h-9"
+                    className="h-10 w-full rounded-lg border-border bg-card text-sm font-medium text-foreground hover:bg-muted"
                     nativeButton={false}
                     render={<Link href="/login" onClick={() => setMobileOpen(false)} />}
                   >
-                    Login
+                    Log in
                   </Button>
                   <Button
-                    className="w-full h-9 bg-emerald-700 text-white hover:bg-emerald-800"
+                    className="h-10 w-full rounded-lg bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90"
                     nativeButton={false}
                     render={<Link href="/register" onClick={() => setMobileOpen(false)} />}
                   >

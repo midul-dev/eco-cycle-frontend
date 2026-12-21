@@ -36,7 +36,7 @@ function InstagramLogo({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -54,27 +54,30 @@ export function Footer() {
   const visibleCategories = categories.slice(0, 5);
 
   return (
-    <footer className="border-t border-[#1e352a] bg-[#0e1f17] text-[#dce7df]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="border-t border-border bg-card text-foreground">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 font-semibold text-white">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Leaf className="size-4" />
+          <div className="min-w-0 space-y-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <Leaf className="size-4" strokeWidth={1.75} />
               </span>
-              <span className="text-[17px]">Eco Cycle</span>
+              <span className="text-base font-semibold">Eco Cycle</span>
             </Link>
-            <p className="text-sm leading-relaxed text-[#a7bbb0]">
-              Smart waste collection and recycling coordination connecting households, field
-              operators, and verified recycling centers.
+            <p className="max-w-[32ch] text-sm leading-relaxed text-muted-foreground">
+              Waste collection and recycling coordination connecting households, field operators,
+              and verified recycling centers.
             </p>
-            <div className="flex items-center gap-2.5 pt-1">
+            <div className="flex items-center gap-1 pt-1">
               <a
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Eco Cycle on X"
-                className="flex size-9 items-center justify-center rounded-lg border border-[#244032] text-[#b9cdc2] transition-colors hover:border-emerald-500 hover:text-white"
+                className="flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <XLogo className="size-4" />
               </a>
@@ -83,7 +86,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Eco Cycle on LinkedIn"
-                className="flex size-9 items-center justify-center rounded-lg border border-[#244032] text-[#b9cdc2] transition-colors hover:border-emerald-500 hover:text-white"
+                className="flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <LinkedInLogo className="size-4" />
               </a>
@@ -92,53 +95,53 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Eco Cycle on Instagram"
-                className="flex size-9 items-center justify-center rounded-lg border border-[#244032] text-[#b9cdc2] transition-colors hover:border-emerald-500 hover:text-white"
+                className="flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <InstagramLogo className="size-4" />
               </a>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Quick Links</h3>
-            <ul className="space-y-2 text-sm text-[#a7bbb0]">
+          <div className="min-w-0 space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">Quick links</h3>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="transition-colors hover:text-foreground">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Us
+                <Link href="/services" className="transition-colors hover:text-foreground">
+                  Our services
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">
-                  Services
+                <Link href="/waste-categories" className="transition-colors hover:text-foreground">
+                  Waste categories
                 </Link>
               </li>
               <li>
-                <Link href="/waste-categories" className="hover:text-white transition-colors">
-                  Waste Categories
+                <Link href="/about" className="transition-colors hover:text-foreground">
+                  About
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="hover:text-white transition-colors">
-                  Login
+                <Link href="/login" className="transition-colors hover:text-foreground">
+                  Log in
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Waste Categories</h3>
-            <ul className="space-y-2 text-sm text-[#a7bbb0]">
+          <div className="min-w-0 space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">Waste categories</h3>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               {visibleCategories.length > 0 ? (
                 visibleCategories.map((category) => (
                   <li key={category._id}>
                     <Link
                       href={`/waste-categories?category=${encodeURIComponent(category._id)}`}
-                      className="hover:text-white transition-colors"
+                      className="transition-colors hover:text-foreground"
                     >
                       {category.name}
                     </Link>
@@ -146,7 +149,7 @@ export function Footer() {
                 ))
               ) : (
                 <li>
-                  <Link href="/waste-categories" className="hover:text-white transition-colors">
+                  <Link href="/waste-categories" className="transition-colors hover:text-foreground">
                     Browse all categories
                   </Link>
                 </li>
@@ -155,7 +158,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/waste-categories"
-                    className="text-emerald-400 hover:text-emerald-300 transition-colors"
+                    className="font-medium text-primary transition-colors hover:text-primary/90"
                   >
                     View all categories
                   </Link>
@@ -164,39 +167,44 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Contact</h3>
-            <ul className="space-y-2.5 text-sm text-[#a7bbb0]">
-              <li className="flex items-center gap-2.5">
-                <Mail className="size-4 shrink-0 text-emerald-400" />
+          <div className="min-w-0 space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">Contact</h3>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
+              <li className="flex items-center gap-2">
+                <Mail className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
                 <a
                   href="mailto:support@ecocycle.app"
-                  className="hover:text-white transition-colors break-all"
+                  className="break-all transition-colors hover:text-foreground"
                 >
                   support@ecocycle.app
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="size-4 shrink-0 text-emerald-400" />
-                <a href="tel:+8801700000000" className="hover:text-white transition-colors">
+              <li className="flex items-center gap-2">
+                <Phone className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+                <a
+                  href="tel:+8801700000000"
+                  className="tabular-nums transition-colors hover:text-foreground"
+                >
                   +880 1700-000000
                 </a>
               </li>
             </ul>
-            <p className="text-xs leading-relaxed text-[#7c9789] pt-1">
+            <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
               Pickup support runs Saturday to Thursday, 8:00 AM – 6:00 PM.
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#1e352a] pt-6 text-xs text-[#8ea69a] sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} Eco Cycle. All rights reserved.</p>
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p className="tabular-nums">
+            &copy; {new Date().getFullYear()} Eco Cycle. All rights reserved.
+          </p>
           <div className="flex items-center gap-5">
-            <Link href="/about#privacy" className="hover:text-white transition-colors">
-              Privacy Policy
+            <Link href="/about#privacy" className="transition-colors hover:text-foreground">
+              Privacy policy
             </Link>
-            <Link href="/about#terms" className="hover:text-white transition-colors">
-              Terms of Service
+            <Link href="/about#terms" className="transition-colors hover:text-foreground">
+              Terms of service
             </Link>
           </div>
         </div>
