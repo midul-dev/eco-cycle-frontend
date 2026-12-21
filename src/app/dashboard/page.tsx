@@ -61,15 +61,15 @@ const STATUS_ORDER = [
 ] as const;
 
 const STATUS_COLOR: Record<string, string> = {
-  REQUESTED: "#64748B", // slate
-  APPROVED: "#3B82F6", // sky blue
-  SCHEDULED: "#2563EB", // blue
-  COLLECTED: "#0D9488", // teal
-  AWAITING_PAYMENT: "#D97706", // amber
-  PAID: "#059669", // emerald
-  COMPLETED: "#14532D", // brand forest green
-  CANCELLED: "#DC2626", // red
-  REJECTED: "#B91C1C", // dark red
+  REQUESTED: "#64748B",
+  APPROVED: "#3B82F6",
+  SCHEDULED: "#2563EB",
+  COLLECTED: "#0D9488",
+  AWAITING_PAYMENT: "#D97706",
+  PAID: "#059669",
+  COMPLETED: "#14532D",
+  CANCELLED: "#DC2626",
+  REJECTED: "#B91C1C",
 };
 
 function getStatusColor(status: string): string {
@@ -313,23 +313,59 @@ export default function CustomerDashboardPage() {
       ) : null}
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, index) => (
-            <div
-              key={index}
-              className="flex h-full flex-col rounded-xl border border-border bg-card p-5"
-            >
-              <div className="flex items-center justify-between">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="size-4 rounded" />
+        <div className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div
+                key={index}
+                className="flex h-full flex-col rounded-xl border border-border bg-card p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="size-4 rounded" />
+                </div>
+                <Skeleton className="mt-3 h-8 w-20" />
+                <div className="mt-auto space-y-2 pt-5">
+                  <Skeleton className="h-1.5 w-full rounded-full" />
+                  <Skeleton className="h-3 w-36" />
+                </div>
               </div>
-              <Skeleton className="mt-3 h-8 w-20" />
-              <div className="mt-auto space-y-2 pt-5">
-                <Skeleton className="h-1.5 w-full rounded-full" />
-                <Skeleton className="h-3 w-36" />
+            ))}
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="space-y-4 rounded-xl border border-border bg-card p-5 lg:col-span-7">
+              <div className="space-y-1.5">
+                <Skeleton className="h-5 w-44" />
+                <Skeleton className="h-3.5 w-64" />
               </div>
+              <Skeleton className="h-2.5 w-full rounded-full" />
+              <Skeleton className="h-56 w-full rounded-lg" />
             </div>
-          ))}
+            <div className="space-y-4 rounded-xl border border-border bg-card p-5 lg:col-span-5">
+              <div className="space-y-1.5">
+                <Skeleton className="h-5 w-40" />
+                <Skeleton className="h-3.5 w-56" />
+              </div>
+              <Skeleton className="h-72 w-full rounded-lg" />
+            </div>
+          </div>
+
+          <div className="space-y-3 rounded-xl border border-border bg-card p-5">
+            <Skeleton className="h-5 w-36" />
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-between gap-4 border-t border-border py-3"
+              >
+                <div className="space-y-1.5">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-3 w-40" />
+                </div>
+                <Skeleton className="h-6 w-24 rounded-md" />
+              </div>
+            ))}
+          </div>
         </div>
       ) : summary ? (
         <>
@@ -397,18 +433,13 @@ export default function CustomerDashboardPage() {
                 <p className="text-sm font-medium text-muted-foreground">Pending</p>
                 <Clock className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
               </div>
-              <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-3xl font-semibold tracking-tight tabular-nums text-foreground">
-                  {pending}
-                </p>
-                <span className="rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-xs font-medium tabular-nums text-amber-800">
-                  {pendingPct}%
-                </span>
-              </div>
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+                {pending}
+              </p>
               <div className="mt-auto space-y-2 pt-5">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-amber-500 transition-[width]"
+                    className="h-full rounded-full bg-amber-500"
                     style={{ width: `${pendingPct}%` }}
                   />
                 </div>
@@ -427,18 +458,13 @@ export default function CustomerDashboardPage() {
                   strokeWidth={1.75}
                 />
               </div>
-              <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-3xl font-semibold tracking-tight tabular-nums text-foreground">
-                  {scheduled}
-                </p>
-                <span className="rounded-md border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-xs font-medium tabular-nums text-blue-700">
-                  {scheduledPct}%
-                </span>
-              </div>
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+                {scheduled}
+              </p>
               <div className="mt-auto space-y-2 pt-5">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-blue-600 transition-[width]"
+                    className="h-full rounded-full bg-blue-600"
                     style={{ width: `${scheduledPct}%` }}
                   />
                 </div>
@@ -457,18 +483,13 @@ export default function CustomerDashboardPage() {
                   strokeWidth={1.75}
                 />
               </div>
-              <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                <p className="text-3xl font-semibold tracking-tight tabular-nums text-foreground">
-                  {completed}
-                </p>
-                <span className="rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-xs font-medium tabular-nums text-emerald-800">
-                  {completedPct}%
-                </span>
-              </div>
+              <p className="mt-2.5 text-3xl font-semibold tracking-tight tabular-nums text-foreground">
+                {completed}
+              </p>
               <div className="mt-auto space-y-2 pt-5">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-primary transition-[width]"
+                    className="h-full rounded-full bg-primary"
                     style={{ width: `${completedPct}%` }}
                   />
                 </div>
@@ -496,7 +517,7 @@ export default function CustomerDashboardPage() {
                 </span>
                 <Link
                   href="/dashboard/requests"
-                  className="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Requests
                   <ArrowRight className="size-3.5" strokeWidth={1.75} />
@@ -524,7 +545,7 @@ export default function CustomerDashboardPage() {
                 </span>
                 <Link
                   href="/dashboard/payments"
-                  className="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   History
                   <ArrowRight className="size-3.5" strokeWidth={1.75} />
@@ -543,8 +564,7 @@ export default function CustomerDashboardPage() {
                     Request status breakdown
                   </h2>
                   <p className="text-xs text-muted-foreground">
-                    Distinct color per stage — green for confirmed/completed, red for
-                    cancelled/rejected
+                    Count of requests across each workflow stage
                   </p>
                 </div>
                 <span className="shrink-0 rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-foreground">
@@ -612,7 +632,7 @@ export default function CustomerDashboardPage() {
                       <div className="min-w-0">
                         <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                           <span className="size-2 shrink-0 rounded-full bg-red-600" />
-                          <span className="truncate">Cancelled/rej.</span>
+                          <span className="truncate">Cancelled</span>
                         </span>
                         <p className="mt-0.5 font-semibold tabular-nums text-foreground">
                           {cancelledOrRejected}{" "}
@@ -629,7 +649,7 @@ export default function CustomerDashboardPage() {
                       <BarChart
                         data={statusChartData}
                         layout="vertical"
-                        margin={{ top: 4, right: 32, left: 0, bottom: 4 }}
+                        margin={{ top: 4, right: 28, left: 0, bottom: 4 }}
                         barCategoryGap="24%"
                       >
                         <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
@@ -643,8 +663,8 @@ export default function CustomerDashboardPage() {
                         <YAxis
                           type="category"
                           dataKey="label"
-                          width={118}
-                          tick={{ fontSize: 12, fill: "#0F172A" }}
+                          width={108}
+                          tick={{ fontSize: 11, fill: "#0F172A" }}
                           axisLine={false}
                           tickLine={false}
                         />
@@ -696,14 +716,13 @@ export default function CustomerDashboardPage() {
               </div>
 
               {feeComparisonData.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-muted/40 px-4 py-12 text-center">
+                <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
                   <Scale className="size-5 text-muted-foreground" strokeWidth={1.75} />
-                  <p className="mt-2 text-sm font-medium text-foreground">
+                  <p className="mt-2.5 text-sm font-medium text-foreground">
                     No weighed pickups yet
                   </p>
                   <p className="mt-1 max-w-[30ch] text-xs leading-relaxed text-muted-foreground">
-                    Once an operator records actual weight, your estimate vs final fee comparison
-                    appears here.
+                    Estimate vs final fee comparison appears once an operator records actual weight.
                   </p>
                 </div>
               ) : (
@@ -762,7 +781,7 @@ export default function CustomerDashboardPage() {
               </h2>
               <Link
                 href="/dashboard/requests"
-                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 rounded-sm text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 View all
                 <ArrowRight className="size-3.5" strokeWidth={1.75} />
@@ -779,7 +798,7 @@ export default function CustomerDashboardPage() {
                   <Link
                     key={req._id}
                     href={`/dashboard/requests/${req._id}`}
-                    className="-mx-2 flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-3 text-sm transition-colors hover:bg-muted"
+                    className="-mx-2 flex flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-3 text-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="min-w-0">
                       <p className="truncate font-medium tabular-nums text-foreground">
@@ -787,8 +806,8 @@ export default function CustomerDashboardPage() {
                       </p>
                       <p className="text-xs tabular-nums text-muted-foreground">
                         {new Date(req.createdAt).toLocaleDateString()} · $
-                        {(req.finalFee ?? req.estimatedFee).toFixed(2)}
-                        {req.finalFee !== null ? " (final)" : " (est.)"}
+                        {(req.finalFee ?? req.estimatedFee).toFixed(2)}{" "}
+                        {req.finalFee !== null ? "final fee" : "estimated"}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">

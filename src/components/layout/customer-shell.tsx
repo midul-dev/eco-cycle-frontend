@@ -43,9 +43,9 @@ interface CustomerShellProps {
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard, exact: true },
-  { href: "/dashboard/request-pickup", label: "Request Pickup", icon: CalendarPlus, exact: false },
-  { href: "/dashboard/requests", label: "My Requests", icon: ClipboardList, exact: false },
-  { href: "/dashboard/payments", label: "Payment History", icon: CreditCard, exact: false },
+  { href: "/dashboard/request-pickup", label: "Request pickup", icon: CalendarPlus, exact: false },
+  { href: "/dashboard/requests", label: "My requests", icon: ClipboardList, exact: false },
+  { href: "/dashboard/payments", label: "Payment history", icon: CreditCard, exact: false },
   { href: "/dashboard/profile", label: "Profile", icon: User, exact: false },
 ];
 
@@ -78,45 +78,45 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
   }
 
   return (
-    <div className="flex min-h-screen bg-muted/30 lg:h-dvh lg:overflow-hidden">
+    <div className="flex min-h-screen bg-background lg:h-dvh lg:overflow-hidden">
       {sidebarOpen ? (
         <button
           type="button"
           aria-label="Close sidebar overlay"
-          className="fixed inset-0 z-30 bg-black/30 lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-900/30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       ) : null}
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r bg-background transition-transform lg:static lg:h-full lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-border bg-card transition-transform lg:static lg:h-full lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b px-5">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
           <Link
             href="/"
-            className="flex items-center gap-2.5 font-semibold tracking-tight"
+            className="flex items-center gap-2.5 rounded-lg font-semibold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-700 text-white">
-              <Leaf className="size-4" />
+            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Leaf className="size-4" strokeWidth={1.75} />
             </div>
-            <span>Eco Cycle</span>
+            <span className="text-base font-semibold">Eco Cycle</span>
           </Link>
 
           <Button
             variant="ghost"
-            size="icon-sm"
-            className="lg:hidden"
+            size="icon"
+            className="size-10 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
             onClick={() => setSidebarOpen(false)}
           >
-            <X className="size-4" />
+            <X className="size-4" strokeWidth={1.75} />
             <span className="sr-only">Close menu</span>
           </Button>
         </div>
 
-        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
+        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3" aria-label="Dashboard">
           {NAV_ITEMS.map(({ href, label, icon: Icon, exact }) => {
             const isActive = exact
               ? pathname === href
@@ -127,57 +127,63 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
                 href={href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isActive
-                    ? "bg-emerald-50 text-emerald-800"
+                    ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                <Icon className="size-4 shrink-0" />
-                <span>{label}</span>
+                <Icon
+                  className={cn(
+                    "size-4 shrink-0",
+                    isActive ? "text-primary" : "text-muted-foreground",
+                  )}
+                  strokeWidth={1.75}
+                />
+                <span className="truncate">{label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="space-y-1 border-t p-3">
+        <div className="shrink-0 space-y-1 border-t border-border p-3">
           <Link
             href="/"
             onClick={() => setSidebarOpen(false)}
-            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Home className="size-4 shrink-0" strokeWidth={1.75} />
-            <span>Back to home</span>
+            <Home className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+            <span className="truncate">Back to home</span>
           </Link>
           <button
             type="button"
             onClick={handleOpenHelp}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <HelpCircle className="size-4 shrink-0" strokeWidth={1.75} />
-            <span>Help &amp; AI chat</span>
+            <HelpCircle className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} />
+            <span className="truncate">Help and AI chat</span>
           </button>
         </div>
       </aside>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b bg-background/95 px-4 backdrop-blur lg:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
             <Button
               variant="outline"
-              size="icon-sm"
-              className="lg:hidden"
+              size="icon"
+              className="size-10 shrink-0 rounded-lg border-border bg-card text-foreground hover:bg-muted lg:hidden"
               onClick={() => setSidebarOpen(true)}
             >
-              <Menu className="size-4" />
+              <Menu className="size-4" strokeWidth={1.75} />
               <span className="sr-only">Open menu</span>
             </Button>
-            <span className="text-sm font-medium text-muted-foreground">
-              {activeItem?.label ?? "Customer Dashboard"}
+            <span className="truncate text-sm font-medium text-muted-foreground">
+              {activeItem?.label ?? "Customer dashboard"}
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2.5">
             <NotificationBell />
 
             <DropdownMenu>
@@ -229,7 +235,9 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
           </div>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-x-clip overflow-y-auto p-4 lg:p-6">{children}</main>
+        <main className="min-h-0 flex-1 overflow-x-clip overflow-y-auto p-4 sm:p-6 lg:p-8">
+          {children}
+        </main>
       </div>
     </div>
   );
