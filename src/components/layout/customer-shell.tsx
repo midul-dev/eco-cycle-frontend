@@ -78,7 +78,7 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex bg-muted/30">
+    <div className="flex min-h-screen bg-muted/30 lg:h-dvh lg:overflow-hidden">
       {sidebarOpen ? (
         <button
           type="button"
@@ -90,7 +90,7 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r bg-background transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r bg-background transition-transform lg:static lg:h-full lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -116,7 +116,7 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
           </Button>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
+        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
           {NAV_ITEMS.map(({ href, label, icon: Icon, exact }) => {
             const isActive = exact
               ? pathname === href
@@ -160,8 +160,8 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b bg-background/95 px-4 backdrop-blur lg:px-6">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b bg-background/95 px-4 backdrop-blur lg:px-6">
           <div className="flex items-center gap-3">
             <Button
               variant="outline"
@@ -229,7 +229,7 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-6 overflow-x-clip">{children}</main>
+        <main className="min-h-0 flex-1 overflow-x-clip overflow-y-auto p-4 lg:p-6">{children}</main>
       </div>
     </div>
   );
