@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { cn } from "cn";
 import { openEcoChat } from "@/components/chat/EcoChatWidget";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -37,6 +37,7 @@ interface CustomerShellProps {
   user: {
     name: string;
     email: string;
+    image?: string | null;
   };
   children: ReactNode;
 }
@@ -197,6 +198,7 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
                 }
               >
                 <Avatar size="sm" className="size-7">
+                  {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
                   <AvatarFallback className="bg-muted text-xs font-medium text-foreground">
                     {getInitials(user.name)}
                   </AvatarFallback>
