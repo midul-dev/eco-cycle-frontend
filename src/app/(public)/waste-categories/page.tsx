@@ -24,7 +24,9 @@ function WasteCategoriesContent() {
   const [dismissedLinkId, setDismissedLinkId] = useState<string | null>(null);
 
   const pickupHref =
-    session?.user?.role === "CUSTOMER" ? "/dashboard/request-pickup" : "/login";
+    session?.user?.role === "CUSTOMER"
+      ? "/dashboard/request-pickup"
+      : "/login?callbackUrl=%2Fdashboard%2Frequest-pickup";
 
   const linkedCategory = useMemo(() => {
     if (!linkedCategoryId || dismissedLinkId === linkedCategoryId) return null;

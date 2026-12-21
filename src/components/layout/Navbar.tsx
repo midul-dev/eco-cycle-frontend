@@ -50,6 +50,10 @@ export function Navbar() {
   const role = user ? normalizeRole(user.role) : null;
   const dashboardHref = role ? getDashboardPathByRole(role) : "/dashboard";
   const profileHref = role === "CUSTOMER" ? "/dashboard/profile" : dashboardHref;
+  const loginHref =
+    pathname && pathname !== "/" && pathname !== "/login" && pathname !== "/register"
+      ? `/login?callbackUrl=${encodeURIComponent(pathname)}`
+      : "/login";
 
   async function handleLogout() {
     setMobileOpen(false);
@@ -154,7 +158,7 @@ export function Navbar() {
           ) : (
             <>
               <Link
-                href="/login"
+                href={loginHref}
                 className="rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Log in
@@ -266,7 +270,7 @@ export function Navbar() {
                     variant="outline"
                     className="h-10 w-full rounded-lg border-border bg-card text-sm font-medium text-foreground hover:bg-muted"
                     nativeButton={false}
-                    render={<Link href="/login" onClick={() => setMobileOpen(false)} />}
+                    render={<Link href={loginHref} onClick={() => setMobileOpen(false)} />}
                   >
                     Log in
                   </Button>

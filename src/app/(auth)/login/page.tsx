@@ -3,13 +3,33 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { authClient, signIn } from "@/lib/auth-client";
-import { getDashboardPathByRole } from "@/lib/roles";
+import { getDashboardPathByRole, normalizeRole } from "@/lib/roles";
+
+function getSafeCallbackUrl(raw: string | null): string | null {
+  if (!raw) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
+  if (raw === "/login" || raw === "/register") return null;
+  return raw;
+}
+
+function resolvePostLoginPath(role: string | undefined | null, callbackUrl: string | null): string {
+  const normalizedRole = normalizeRole(role);
+  const dashboardPath = getDashboardPathByRole(normalizedRole);
+  const safe = getSafeCallbackUrl(callbackUrl);
+
+  if (!safe) return dashboardPath;
+  if (safe.startsWith("/admin") && normalizedRole !== "ADMIN") return dashboardPath;
+  if (safe.startsWith("/operator") && normalizedRole !== "OPERATOR") return dashboardPath;
+  if (safe.startsWith("/dashboard") && normalizedRole !== "CUSTOMER") return dashboardPath;
+
+  return safe;
+}
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -41,8 +61,10 @@ function GoogleIcon({ className }: { className?: string }) {
   );
 }
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = getSafeCallbackUrl(searchParams.get("callbackUrl"));
   const [serverError, setServerError] = useState<string | null>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -69,7 +91,7 @@ export default function LoginPage() {
     }
 
     const { data: sessionData } = await authClient.getSession();
-    const targetPath = getDashboardPathByRole(sessionData?.user?.role);
+    const targetPath = resolvePostLoginPath(sessionData?.user?.role, callbackUrl);
     router.replace(targetPath);
     router.refresh();
   }
@@ -79,7 +101,7 @@ export default function LoginPage() {
     setGoogleLoading(true);
     const { error } = await signIn.social({
       provider: "google",
-      callbackURL: "/dashboard",
+      callbackURL: callbackUrl ?? "/dashboard",
     });
 
     if (error) {
@@ -203,5 +225,13 @@ export default function LoginPage() {
         </Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="h-96 rounded-xl border border-border bg-card p-6" />}>
+      <LoginContent />
+    </Suspense>
   );
 }

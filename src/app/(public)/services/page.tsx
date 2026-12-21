@@ -158,7 +158,9 @@ const SAMPLE_RECYCLABLE_PCT = (SAMPLE_RECYCLABLE_KG / SAMPLE_TOTAL_KG) * 100;
 export default function ServicesPage() {
   const { data: session } = useSession();
   const pickupHref =
-    session?.user?.role === "CUSTOMER" ? "/dashboard/request-pickup" : "/login";
+    session?.user?.role === "CUSTOMER"
+      ? "/dashboard/request-pickup"
+      : "/login?callbackUrl=%2Fdashboard%2Frequest-pickup";
 
   return (
     <div className="bg-background">
