@@ -45,8 +45,8 @@ const TIME_SLOTS = [
 
 const STEPS = [
   { id: 1, title: "Categories" },
-  { id: 2, title: "Weights & Photos" },
-  { id: 3, title: "Pickup Details" },
+  { id: 2, title: "Weights and photos" },
+  { id: 3, title: "Pickup details" },
   { id: 4, title: "Review" },
 ];
 
@@ -263,44 +263,47 @@ export default function RequestPickupPage() {
 
   if (submittedRequest) {
     return (
-      <div className="mx-auto max-w-2xl">
-        <div className="rounded-2xl border bg-card p-8 text-center space-y-5">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
-            <CheckCircle2 className="size-8" />
+      <div className="mx-auto max-w-xl">
+        <div className="space-y-6 rounded-xl border border-border bg-card p-6 text-center sm:p-8">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800">
+            <CheckCircle2 className="size-6" strokeWidth={1.75} />
           </div>
           <div className="space-y-1.5">
-            <h1 className="text-2xl font-semibold tracking-tight">Pickup Request Submitted</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              Pickup request submitted
+            </h1>
             <p className="text-sm text-muted-foreground">
-              Your request has been saved and is awaiting admin review.
+              Your request is saved and awaiting admin review.
             </p>
           </div>
-          <div className="mx-auto w-fit rounded-xl border border-emerald-200 bg-emerald-50/70 px-5 py-3">
-            <p className="text-xs text-emerald-800">Request Number</p>
-            <p className="text-xl font-semibold tracking-wide text-emerald-950">
+          <div className="border-y border-border py-4">
+            <p className="text-xs font-medium text-muted-foreground">Request number</p>
+            <p className="mt-1 font-mono text-xl font-semibold tracking-tight tabular-nums text-foreground">
               {submittedRequest.requestNumber}
             </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Estimated fee:{" "}
+              <span className="font-semibold tabular-nums text-foreground">
+                ${submittedRequest.estimatedFee.toFixed(2)}
+              </span>{" "}
+              — final fee is calculated from actual weighed collection.
+            </p>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Estimated fee:{" "}
-            <span className="font-semibold text-foreground">
-              ${submittedRequest.estimatedFee.toFixed(2)}
-            </span>{" "}
-            (final fee will be calculated from actual weighed collection).
-          </p>
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-center pt-2">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-center">
             <Button
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
+              className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               nativeButton={false}
               render={<Link href={`/dashboard/requests/${submittedRequest._id}`} />}
             >
-              View Request Details
+              View request details
             </Button>
             <Button
               variant="outline"
+              className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               nativeButton={false}
               render={<Link href="/dashboard/requests" />}
             >
-              My Requests
+              My requests
             </Button>
           </div>
         </div>
@@ -310,9 +313,11 @@ export default function RequestPickupPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Request Waste Pickup</h1>
-        <p className="text-sm text-muted-foreground">
+      <div className="min-w-0">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Request waste pickup
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Complete the 4 steps below to schedule a doorstep collection.
         </p>
       </div>
@@ -326,25 +331,25 @@ export default function RequestPickupPage() {
             <li
               key={s.id}
               className={cn(
-                "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm",
+                "flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm",
                 isCurrent
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-900 font-medium"
+                  ? "border-primary bg-card font-medium text-foreground"
                   : isDone
-                    ? "border-emerald-200 bg-card text-emerald-800"
-                    : "bg-card text-muted-foreground",
+                    ? "border-border bg-card text-foreground"
+                    : "border-border bg-muted/50 text-muted-foreground",
               )}
             >
               <span
                 className={cn(
-                  "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                  "flex size-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-medium tabular-nums",
                   isCurrent
-                    ? "bg-emerald-700 text-white"
+                    ? "bg-primary text-primary-foreground"
                     : isDone
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
                       : "bg-muted text-muted-foreground",
                 )}
               >
-                {isDone ? <Check className="size-3.5" /> : s.id}
+                {isDone ? <Check className="size-3.5" strokeWidth={1.75} /> : s.id}
               </span>
               <span className="truncate">{s.title}</span>
             </li>
@@ -352,32 +357,53 @@ export default function RequestPickupPage() {
         })}
       </ol>
 
-      <form onSubmit={form.handleSubmit(onSubmit)} className="rounded-2xl border bg-card p-6 space-y-6" noValidate>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="space-y-6 rounded-xl border border-border bg-card p-5 sm:p-6"
+        noValidate
+      >
         {/* Step 1: Select Waste Categories */}
         {step === 1 ? (
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-semibold">1. Select Waste Categories</h2>
-              <p className="text-sm text-muted-foreground">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                1. Select waste categories
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Choose one or more active categories for this pickup.
               </p>
             </div>
 
             {categoriesError ? (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 flex items-center justify-between gap-4">
-                <p className="text-sm text-destructive">{categoriesError}</p>
-                <Button type="button" variant="outline" size="sm" onClick={() => void refetchCategories()}>
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-red-200 bg-red-50 p-4">
+                <p className="text-sm text-red-700">{categoriesError}</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-9 rounded-lg border-red-200 bg-card text-red-700 hover:bg-red-100"
+                  onClick={() => void refetchCategories()}
+                >
                   Retry
                 </Button>
               </div>
             ) : categoriesLoading ? (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
-                  <Skeleton key={index} className="h-44 w-full rounded-xl" />
+                  <div
+                    key={index}
+                    className="overflow-hidden rounded-xl border border-border bg-card"
+                  >
+                    <Skeleton className="aspect-[16/9] w-full rounded-none" />
+                    <div className="space-y-2 p-3.5">
+                      <Skeleton className="h-4 w-2/3" />
+                      <Skeleton className="h-3.5 w-full" />
+                    </div>
+                  </div>
                 ))}
               </div>
             ) : categories.length === 0 ? (
-              <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">
+              <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
                 No active waste categories are available right now.
               </div>
             ) : (
@@ -388,15 +414,16 @@ export default function RequestPickupPage() {
                     <button
                       key={category._id}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => toggleCategory(category._id)}
                       className={cn(
-                        "group flex flex-col overflow-hidden rounded-xl border text-left transition-all",
+                        "flex min-w-0 flex-col overflow-hidden rounded-xl border text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                         selected
-                          ? "border-emerald-600 ring-2 ring-emerald-600/20 bg-emerald-50/30"
-                          : "hover:border-emerald-300",
+                          ? "border-primary bg-muted/40 ring-1 ring-primary"
+                          : "border-border bg-card hover:border-slate-300",
                       )}
                     >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={category.image}
@@ -404,19 +431,24 @@ export default function RequestPickupPage() {
                           className="h-full w-full object-cover"
                         />
                         {selected ? (
-                          <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-emerald-700 text-white shadow">
-                            <Check className="size-3.5" />
+                          <span className="absolute right-2.5 top-2.5 flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                            <Check className="size-3.5" strokeWidth={2} />
                           </span>
                         ) : null}
                       </div>
-                      <div className="p-3.5 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium truncate">{category.name}</span>
-                          <Badge className="shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-50">
+                      <div className="space-y-1.5 p-4">
+                        <div className="flex min-w-0 items-center justify-between gap-2">
+                          <span className="min-w-0 truncate text-sm font-semibold text-foreground">
+                            {category.name}
+                          </span>
+                          <Badge
+                            variant="outline"
+                            className="shrink-0 rounded-md border-border bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-foreground"
+                          >
                             ${category.pricePerKg.toFixed(2)}/kg
                           </Badge>
                         </div>
-                        <p className="text-xs text-muted-foreground line-clamp-2">
+                        <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                           {category.description}
                         </p>
                       </div>
@@ -434,27 +466,31 @@ export default function RequestPickupPage() {
 
         {/* Step 2: Weights, Description & Optional Image */}
         {step === 2 ? (
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-semibold">2. Estimate Weights &amp; Add Photos</h2>
-              <p className="text-sm text-muted-foreground">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                2. Estimate weights and add photos
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Provide estimated weight for each selected category. Photos and notes are optional.
               </p>
             </div>
 
-            <div className="space-y-4">
+            <div className="divide-y divide-border border-t border-border">
               {fields.map((field, index) => {
                 const category = categoryMap.get(field.categoryId);
                 const itemImage = watchedItems[index]?.wasteImage ?? "";
                 const itemError = form.formState.errors.items?.[index];
 
                 return (
-                  <div key={field.id} className="rounded-xl border p-4 space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <h3 className="font-semibold">{category?.name ?? "Selected Category"}</h3>
+                  <div key={field.id} className="space-y-4 py-5 first:pt-5 last:pb-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="truncate text-base font-semibold text-foreground">
+                          {category?.name ?? "Selected category"}
+                        </h3>
                         {category ? (
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs tabular-nums text-muted-foreground">
                             Rate: ${category.pricePerKg.toFixed(2)} / kg
                           </p>
                         ) : null}
@@ -462,23 +498,26 @@ export default function RequestPickupPage() {
                       <Button
                         type="button"
                         variant="ghost"
-                        size="icon-sm"
-                        className="text-muted-foreground hover:text-destructive"
+                        size="icon"
+                        className="size-10 shrink-0 rounded-lg text-muted-foreground hover:bg-muted hover:text-destructive"
                         onClick={() => remove(index)}
                         aria-label={`Remove ${category?.name ?? "item"}`}
                       >
-                        <X className="size-4" />
+                        <X className="size-4" strokeWidth={1.75} />
                       </Button>
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-1.5">
-                        <Label htmlFor={`weight-${index}`}>Estimated Weight (kg)</Label>
+                        <Label htmlFor={`weight-${index}`} className="text-sm font-medium text-foreground">
+                          Estimated weight (kg)
+                        </Label>
                         <Input
                           id={`weight-${index}`}
                           type="number"
                           step="0.1"
                           min="0.1"
+                          className="h-10 rounded-lg border-input bg-card tabular-nums"
                           {...form.register(`items.${index}.estimatedWeightKg`, {
                             valueAsNumber: true,
                           })}
@@ -491,37 +530,39 @@ export default function RequestPickupPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <Label>Waste Photo (optional)</Label>
+                        <Label className="text-sm font-medium text-foreground">
+                          Waste photo (optional)
+                        </Label>
                         <div className="flex items-center gap-3">
                           {itemImage ? (
-                            <div className="relative">
+                            <div className="relative shrink-0">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={itemImage}
                                 alt="Uploaded waste"
-                                className="size-12 rounded-lg border object-cover"
+                                className="size-10 rounded-lg border border-border object-cover"
                               />
                               <button
                                 type="button"
                                 onClick={() => form.setValue(`items.${index}.wasteImage`, "")}
-                                className="absolute -right-1.5 -top-1.5 flex size-4 items-center justify-center rounded-full bg-destructive text-white"
+                                className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-destructive text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 aria-label="Remove photo"
                               >
-                                <X className="size-3" />
+                                <X className="size-3" strokeWidth={1.75} />
                               </button>
                             </div>
                           ) : (
-                            <div className="flex size-12 items-center justify-center rounded-lg border border-dashed text-muted-foreground">
-                              <ImagePlus className="size-4" />
+                            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-dashed border-border text-muted-foreground">
+                              <ImagePlus className="size-4" strokeWidth={1.75} />
                             </div>
                           )}
 
                           <Label
                             htmlFor={`item-image-${index}`}
-                            className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border bg-background px-3 text-xs font-medium hover:bg-muted"
+                            className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                           >
                             {uploadingIndex === index ? (
-                              <Loader2 className="size-3.5 animate-spin" />
+                              <Loader2 className="size-4 animate-spin text-muted-foreground" strokeWidth={1.75} />
                             ) : null}
                             {uploadingIndex === index
                               ? "Uploading..."
@@ -542,10 +583,13 @@ export default function RequestPickupPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor={`desc-${index}`}>Item Description (optional)</Label>
+                      <Label htmlFor={`desc-${index}`} className="text-sm font-medium text-foreground">
+                        Item description (optional)
+                      </Label>
                       <Textarea
                         id={`desc-${index}`}
                         rows={2}
+                        className="rounded-lg border-input bg-card"
                         placeholder="e.g., 2 bags of rinsed PET bottles and containers"
                         {...form.register(`items.${index}.description`)}
                       />
@@ -559,18 +603,26 @@ export default function RequestPickupPage() {
 
         {/* Step 3: Pickup Details */}
         {step === 3 ? (
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-semibold">3. Pickup Address &amp; Schedule</h2>
-              <p className="text-sm text-muted-foreground">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                3. Pickup address and schedule
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
                 Tell us where and when our operator should collect your recyclables.
               </p>
             </div>
 
             {areasError ? (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 flex items-center justify-between gap-3">
-                <p className="text-sm text-destructive">{areasError}</p>
-                <Button type="button" variant="outline" size="sm" onClick={() => void fetchAreas()}>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3">
+                <p className="text-sm text-red-700">{areasError}</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-9 rounded-lg border-red-200 bg-card text-red-700 hover:bg-red-100"
+                  onClick={() => void fetchAreas()}
+                >
                   Retry
                 </Button>
               </div>
@@ -578,13 +630,15 @@ export default function RequestPickupPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="service-area">Service Area</Label>
+                <Label htmlFor="service-area" className="text-sm font-medium text-foreground">
+                  Service area
+                </Label>
                 {areasLoading ? (
-                  <Skeleton className="h-9 w-full" />
+                  <Skeleton className="h-10 w-full rounded-lg" />
                 ) : (
                   <select
                     id="service-area"
-                    className="flex h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+                    className="flex h-10 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                     {...form.register("serviceAreaId")}
                   >
                     <option value="">Select an active service area</option>
@@ -603,11 +657,14 @@ export default function RequestPickupPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="preferred-date">Preferred Date</Label>
+                <Label htmlFor="preferred-date" className="text-sm font-medium text-foreground">
+                  Preferred date
+                </Label>
                 <Input
                   id="preferred-date"
                   type="date"
                   min={today}
+                  className="h-10 rounded-lg border-input bg-card tabular-nums"
                   {...form.register("preferredDate")}
                 />
                 {form.formState.errors.preferredDate ? (
@@ -620,10 +677,12 @@ export default function RequestPickupPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="time-slot">Preferred Time Slot</Label>
+                <Label htmlFor="time-slot" className="text-sm font-medium text-foreground">
+                  Preferred time slot
+                </Label>
                 <select
                   id="time-slot"
-                  className="flex h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+                  className="flex h-10 w-full rounded-lg border border-input bg-card px-3 text-sm tabular-nums text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                   {...form.register("preferredTimeSlot")}
                 >
                   {TIME_SLOTS.map((slot) => (
@@ -640,9 +699,12 @@ export default function RequestPickupPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pickup-address">Pickup Address</Label>
+                <Label htmlFor="pickup-address" className="text-sm font-medium text-foreground">
+                  Pickup address
+                </Label>
                 <Input
                   id="pickup-address"
+                  className="h-10 rounded-lg border-input bg-card"
                   placeholder="House 14, Road 6, Block B"
                   {...form.register("pickupAddress")}
                 />
@@ -655,10 +717,13 @@ export default function RequestPickupPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="instructions">Additional Instructions (optional)</Label>
+              <Label htmlFor="instructions" className="text-sm font-medium text-foreground">
+                Additional instructions (optional)
+              </Label>
               <Textarea
                 id="instructions"
                 rows={3}
+                className="rounded-lg border-input bg-card"
                 placeholder="Gate code, building floor, or landmarks for the operator"
                 {...form.register("additionalInstructions")}
               />
@@ -668,118 +733,123 @@ export default function RequestPickupPage() {
 
         {/* Step 4: Review & Submit */}
         {step === 4 ? (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div>
-              <h2 className="text-lg font-semibold">4. Review &amp; Submit</h2>
-              <p className="text-sm text-muted-foreground">
-                Double-check your items and pickup details. Final pricing is verified by the backend.
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                4. Review and submit
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Check your items and pickup details. Final pricing is verified server-side.
               </p>
             </div>
 
-            <div className="rounded-xl border divide-y">
+            <div className="divide-y divide-border border-y border-border">
               {watchedItems.map((item) => {
                 const category = categoryMap.get(item.categoryId);
                 const subtotal = category ? category.pricePerKg * item.estimatedWeightKg : 0;
                 return (
                   <div
                     key={item.categoryId}
-                    className="flex items-center justify-between gap-4 p-4 text-sm"
+                    className="flex items-center justify-between gap-4 py-3.5 text-sm"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       {item.wasteImage ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
                           src={item.wasteImage}
                           alt={category?.name ?? "Waste item"}
-                          className="size-10 rounded-lg border object-cover shrink-0"
+                          className="size-10 shrink-0 rounded-lg border border-border object-cover"
                         />
                       ) : null}
                       <div className="min-w-0">
-                        <p className="font-medium truncate">
+                        <p className="truncate font-medium text-foreground">
                           {category?.name ?? "Category"}
                         </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs tabular-nums text-muted-foreground">
                           {item.estimatedWeightKg} kg × ${category?.pricePerKg.toFixed(2) ?? "0.00"}/kg
                         </p>
                       </div>
                     </div>
-                    <p className="font-semibold shrink-0">${subtotal.toFixed(2)}</p>
+                    <p className="shrink-0 font-semibold tabular-nums text-foreground">
+                      ${subtotal.toFixed(2)}
+                    </p>
                   </div>
                 );
               })}
 
-              <div className="flex items-center justify-between bg-muted/40 p-4 text-sm">
-                <span className="font-medium">Estimated Fee</span>
-                <span className="text-lg font-semibold text-emerald-800">
+              <div className="flex items-center justify-between gap-4 py-4 text-sm">
+                <span className="font-medium text-foreground">Estimated fee</span>
+                <span className="text-lg font-semibold tabular-nums text-foreground">
                   ${estimatedTotal.toFixed(2)}
                 </span>
               </div>
             </div>
 
-            <div className="grid gap-3 rounded-xl border bg-muted/20 p-4 text-sm sm:grid-cols-2">
-              <div>
-                <p className="text-xs text-muted-foreground">Service Area</p>
-                <p className="font-medium">
+            <dl className="grid gap-4 text-sm sm:grid-cols-2">
+              <div className="min-w-0 space-y-0.5">
+                <dt className="text-xs text-muted-foreground">Service area</dt>
+                <dd className="font-medium text-foreground">
                   {selectedArea ? `${selectedArea.name}, ${selectedArea.city}` : "—"}
-                </p>
+                </dd>
               </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Pickup Address</p>
-                <p className="font-medium">{watchedAddress}</p>
+              <div className="min-w-0 space-y-0.5">
+                <dt className="text-xs text-muted-foreground">Pickup address</dt>
+                <dd className="font-medium text-foreground">{watchedAddress}</dd>
               </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Preferred Date</p>
-                <p className="font-medium">{watchedDate}</p>
+              <div className="min-w-0 space-y-0.5">
+                <dt className="text-xs text-muted-foreground">Preferred date</dt>
+                <dd className="font-medium tabular-nums text-foreground">{watchedDate}</dd>
               </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Time Slot</p>
-                <p className="font-medium">{watchedSlot}</p>
+              <div className="min-w-0 space-y-0.5">
+                <dt className="text-xs text-muted-foreground">Time slot</dt>
+                <dd className="font-medium tabular-nums text-foreground">{watchedSlot}</dd>
               </div>
               {watchedInstructions ? (
-                <div className="sm:col-span-2">
-                  <p className="text-xs text-muted-foreground">Additional Instructions</p>
-                  <p className="font-medium">{watchedInstructions}</p>
+                <div className="min-w-0 space-y-0.5 sm:col-span-2">
+                  <dt className="text-xs text-muted-foreground">Additional instructions</dt>
+                  <dd className="font-medium text-foreground">{watchedInstructions}</dd>
                 </div>
               ) : null}
-            </div>
+            </dl>
           </div>
         ) : null}
 
         {/* Navigation Footer */}
-        <div className="flex items-center justify-between border-t pt-5">
+        <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
           <Button
             type="button"
             variant="outline"
+            className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             onClick={() => setStep((prev) => Math.max(1, prev - 1))}
             disabled={step === 1 || form.formState.isSubmitting}
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4" strokeWidth={1.75} />
             Back
           </Button>
 
           {step < 4 ? (
             <Button
               type="button"
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               onClick={() => void handleNext()}
               disabled={uploadingIndex !== null}
             >
-              Next Step
-              <ArrowRight className="size-4" />
+              Next step
+              <ArrowRight className="size-4" strokeWidth={1.75} />
             </Button>
           ) : (
             <Button
               type="submit"
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               disabled={form.formState.isSubmitting}
             >
               {form.formState.isSubmitting ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
                   Submitting...
                 </>
               ) : (
-                "Submit Request"
+                "Submit request"
               )}
             </Button>
           )}
