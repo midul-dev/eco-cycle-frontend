@@ -237,6 +237,7 @@ export default function RequestPickupPage() {
   }
 
   async function onSubmit(values: PickupFormValues) {
+    if (step !== 4) return;
     try {
       const res = await apiFetch<CollectionRequest>("/requests", {
         method: "POST",
@@ -829,6 +830,7 @@ export default function RequestPickupPage() {
 
           {step < 4 ? (
             <Button
+              key="next-step-btn"
               type="button"
               className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               onClick={() => void handleNext()}
@@ -839,6 +841,7 @@ export default function RequestPickupPage() {
             </Button>
           ) : (
             <Button
+              key="submit-request-btn"
               type="submit"
               className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               disabled={form.formState.isSubmitting}
