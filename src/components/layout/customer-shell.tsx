@@ -1,22 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
   CalendarPlus,
+  ChevronDown,
   ClipboardList,
   CreditCard,
+  HelpCircle,
+  Home,
   LayoutDashboard,
   Leaf,
+  LogOut,
   Menu,
   User,
   X,
 } from "lucide-react";
 import { cn } from "cn";
+import { openEcoChat } from "@/components/chat/EcoChatWidget";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { LogoutButton } from "@/components/shared/logout-button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { NotificationBell } from "@/components/shared/NotificationBell";
+import { signOut } from "@/lib/auth-client";
 
 interface CustomerShellProps {
   user: {
@@ -34,13 +49,33 @@ const NAV_ITEMS = [
   { href: "/dashboard/profile", label: "Profile", icon: User, exact: false },
 ];
 
+function getInitials(name?: string | null): string {
+  if (!name) return "U";
+  const parts = name.trim().split(/\s+/).slice(0, 2);
+  return parts.map((p) => p[0]?.toUpperCase() ?? "").join("") || "U";
+}
+
 export function CustomerShell({ user, children }: CustomerShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   const activeItem = NAV_ITEMS.find((item) =>
     item.exact ? pathname === item.href : pathname.startsWith(item.href),
   );
+
+  async function handleLogout() {
+    setSigningOut(true);
+    await signOut();
+    router.replace("/login");
+    router.refresh();
+  }
+
+  function handleOpenHelp() {
+    setSidebarOpen(false);
+    openEcoChat();
+  }
 
   return (
     <div className="min-h-screen flex bg-muted/30">
@@ -104,6 +139,25 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
             );
           })}
         </nav>
+
+        <div className="space-y-1 border-t p-3">
+          <Link
+            href="/"
+            onClick={() => setSidebarOpen(false)}
+            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <Home className="size-4 shrink-0" strokeWidth={1.75} />
+            <span>Back to home</span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleOpenHelp}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <HelpCircle className="size-4 shrink-0" strokeWidth={1.75} />
+            <span>Help &amp; AI chat</span>
+          </button>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -123,13 +177,55 @@ export function CustomerShell({ user, children }: CustomerShellProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <NotificationBell />
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-medium leading-none">{user.name}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{user.email}</p>
-            </div>
-            <LogoutButton />
+
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label="Open profile menu"
+                    className="flex h-10 items-center gap-2 rounded-lg border border-border bg-card pl-1.5 pr-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  />
+                }
+              >
+                <Avatar size="sm" className="size-7">
+                  <AvatarFallback className="bg-muted text-xs font-medium text-foreground">
+                    {getInitials(user.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="hidden max-w-32 truncate sm:inline">{user.name}</span>
+                <ChevronDown className="size-4 text-muted-foreground" strokeWidth={1.75} />
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent align="end" className="w-56 border border-border shadow-sm">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="font-normal">
+                    <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
+                  <User className="size-4 text-muted-foreground" strokeWidth={1.75} />
+                  Profile
+                </DropdownMenuItem>
+                <DropdownMenuItem render={<Link href="/dashboard" />}>
+                  <LayoutDashboard className="size-4 text-muted-foreground" strokeWidth={1.75} />
+                  Overview
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  disabled={signingOut}
+                  onClick={() => void handleLogout()}
+                >
+                  <LogOut className="size-4" strokeWidth={1.75} />
+                  {signingOut ? "Signing out..." : "Sign out"}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </header>
 

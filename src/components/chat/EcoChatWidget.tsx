@@ -23,6 +23,14 @@ const INITIAL_MESSAGE: ChatMessage = {
   text: "Hi! I am the Eco Cycle Recycling Assistant. Ask me about waste categories, recycling preparation, or how pickups work.",
 };
 
+const OPEN_ECO_CHAT_EVENT = "eco-chat:open";
+
+export function openEcoChat() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(OPEN_ECO_CHAT_EVENT));
+  }
+}
+
 export function EcoChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
@@ -36,6 +44,14 @@ export function EcoChatWidget() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, open, sending]);
+
+  useEffect(() => {
+    function handleOpen() {
+      setOpen(true);
+    }
+    window.addEventListener(OPEN_ECO_CHAT_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_ECO_CHAT_EVENT, handleOpen);
+  }, []);
 
   async function sendMessage(rawText: string) {
     const text = rawText.trim();
