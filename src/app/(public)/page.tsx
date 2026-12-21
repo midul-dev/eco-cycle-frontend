@@ -34,25 +34,25 @@ import {
 const BENEFITS = [
   {
     icon: Scale,
-    title: "Weight-Verified Pricing",
+    title: "Weight-verified pricing",
     description:
       "Your final fee is calculated strictly from actual collected weight multiplied by the rate saved at request time.",
   },
   {
     icon: CalendarCheck,
-    title: "Flexible Pickup Slots",
+    title: "Flexible pickup slots",
     description:
       "Select a preferred pickup date and time window instead of waiting for unpredictable neighborhood trucks.",
   },
   {
     icon: ShieldCheck,
-    title: "Tracked Handoff & Proof",
+    title: "Tracked handoff and proof",
     description:
       "Every collection moves through clear stages with assigned operators, collection notes, and proof images.",
   },
   {
     icon: Recycle,
-    title: "Certified Recycling Flow",
+    title: "Certified recycling flow",
     description:
       "Operators sort recyclable and non-recyclable weights at verified partner centers so nothing is double-counted.",
   },
@@ -62,51 +62,51 @@ const HOW_IT_WORKS_STEPS = [
   {
     step: "01",
     icon: ClipboardList,
-    title: "Submit Request",
-    description: "Select waste categories, estimate weights, and pick your preferred slot.",
+    title: "Submit request",
+    description: "Select waste categories, estimate weights, and pick your preferred slot",
   },
   {
     step: "02",
     icon: ShieldCheck,
-    title: "Admin Approves",
-    description: "Our team reviews your request and assigns an active field operator.",
+    title: "Admin approves",
+    description: "Our team reviews your request and assigns an active field operator",
   },
   {
     step: "03",
     icon: Truck,
-    title: "Operator Collects",
-    description: "Your assigned crew weighs items accurately and logs collection proof.",
+    title: "Operator collects",
+    description: "Your assigned crew weighs items accurately and logs collection proof",
   },
   {
     step: "04",
     icon: CreditCard,
-    title: "Customer Pays Fee",
-    description: "Pay the verified final fee securely online via Stripe Checkout.",
+    title: "Customer pays fee",
+    description: "Pay the verified final fee securely online via Stripe Checkout",
   },
   {
     step: "05",
     icon: Recycle,
-    title: "Sorted & Recycled",
-    description: "Materials are processed at a partner recycling center and marked complete.",
+    title: "Sorted and recycled",
+    description: "Materials are processed at a partner recycling center and marked complete",
   },
 ];
 
 const RECYCLING_TIPS = [
   {
     title: "Rinse food containers",
-    description: "A quick rinse keeps plastics, glass, and metals from contaminating paper streams.",
+    description: "A quick rinse keeps plastics, glass, and metals from contaminating paper streams",
   },
   {
     title: "Flatten cardboard boxes",
-    description: "Breaking down boxes saves vehicle space and speeds up weighing during pickup.",
+    description: "Breaking down boxes saves vehicle space and speeds up weighing during pickup",
   },
   {
     title: "Keep paper dry",
-    description: "Bundle newspapers and cartons separately away from wet or organic waste.",
+    description: "Bundle newspapers and cartons separately away from wet or organic waste",
   },
   {
     title: "Check category examples",
-    description: "Use our category details guide before booking so every item goes in the right stream.",
+    description: "Use our category details guide before booking so every item goes in the right stream",
   },
 ];
 
@@ -114,22 +114,22 @@ const HIGHLIGHTS = [
   {
     value: "5",
     label: "Tracked workflow stages",
-    detail: "From pickup request to verified recycling completion.",
+    detail: "From pickup request to verified recycling completion",
   },
   {
     value: "100%",
     label: "Weight-based billing",
-    detail: "Calculated server-side from actual weighed items.",
+    detail: "Calculated server-side from actual weighed items",
   },
   {
     value: "0",
     label: "Hidden collection fees",
-    detail: "Per-kg rates are shown upfront before you book.",
+    detail: "Per-kg rates are shown upfront before you book",
   },
   {
     value: "Stripe",
     label: "Verified online payments",
-    detail: "Payments are confirmed server-side with full receipts.",
+    detail: "Payments are confirmed server-side with full receipts",
   },
 ];
 
@@ -169,7 +169,7 @@ export default function HomePage() {
     session?.user?.role === "CUSTOMER" ? "/dashboard/request-pickup" : "/login";
 
   return (
-    <div className="bg-[#f7f8f5]">
+    <div className="bg-background">
       {/* 1. Hero Section */}
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -254,32 +254,36 @@ export default function HomePage() {
       </section>
 
       {/* 2. Dynamic Waste Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl space-y-2">
-            <p className="text-sm font-semibold text-emerald-700">Waste Categories</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#11221a] sm:text-3xl">
+            <p className="text-sm font-medium text-muted-foreground">Waste categories</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Accepted materials ready for pickup
             </h2>
-            <p className="text-sm leading-relaxed text-[#52655b]">
+            <p className="max-w-[56ch] text-base leading-relaxed text-muted-foreground">
               Pulled live from Eco Cycle&apos;s active catalog so rates and items stay accurate.
             </p>
           </div>
           <Button
             variant="outline"
-            className="w-fit border-[#d2dcd3]"
+            className="h-10 w-fit rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             nativeButton={false}
             render={<Link href="/waste-categories" />}
           >
-            View All Categories
-            <ArrowRight className="size-4" />
+            View all categories
+            <ArrowRight className="size-4 text-muted-foreground" strokeWidth={1.75} />
           </Button>
         </div>
 
         {error ? (
-          <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center space-y-3">
+          <div className="space-y-3 rounded-xl border border-destructive/20 bg-card p-6 text-center">
             <p className="text-sm text-destructive">{error}</p>
-            <Button variant="outline" size="sm" onClick={() => void refetch()}>
+            <Button
+              variant="outline"
+              className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-muted"
+              onClick={() => void refetch()}
+            >
               Retry
             </Button>
           </div>
@@ -288,143 +292,131 @@ export default function HomePage() {
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e0e6e0] bg-white"
+                className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card"
               >
                 <Skeleton className="aspect-[16/10] w-full rounded-none" />
-                <div className="flex flex-1 flex-col gap-2.5 p-5">
+                <div className="flex flex-1 flex-col gap-3 p-5">
                   <Skeleton className="h-5 w-2/3" />
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-3/4" />
-                  <Skeleton className="mt-auto h-9 w-full rounded-lg" />
+                  <Skeleton className="mt-auto h-10 w-full rounded-lg" />
                 </div>
               </div>
             ))}
           </div>
         ) : categories.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#cfd8cf] bg-white p-12 text-center space-y-2">
-            <Layers className="mx-auto size-8 text-emerald-700/70" />
-            <h3 className="text-base font-semibold text-[#11221a]">
+          <div className="space-y-2 rounded-xl border border-dashed border-border bg-card p-12 text-center">
+            <Layers className="mx-auto size-5 text-muted-foreground" strokeWidth={1.75} />
+            <h3 className="text-base font-semibold text-foreground">
               No active waste categories yet
             </h3>
-            <p className="text-sm text-[#52655b]">
+            <p className="text-sm text-muted-foreground">
               Once categories are published from the admin panel, they will appear here live.
             </p>
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.slice(0, 8).map((category, index) => (
-              <motion.article
+            {categories.slice(0, 8).map((category) => (
+              <article
                 key={category._id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.25) }}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#e0e6e0] bg-white transition-shadow hover:shadow-md"
+                className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card"
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#edf3ee]">
+                <div className="aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={category.image}
                     alt={category.name}
-                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base font-semibold text-[#11221a]">{category.name}</h3>
-                    <Badge className="shrink-0 bg-[#edf3ee] text-emerald-800 hover:bg-[#edf3ee] border border-emerald-200/70">
+                  <div className="flex min-w-0 items-start justify-between gap-2">
+                    <h3 className="min-w-0 text-sm font-semibold text-foreground">
+                      {category.name}
+                    </h3>
+                    <Badge
+                      variant="outline"
+                      className="shrink-0 rounded-md border-border bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-foreground"
+                    >
                       ${category.pricePerKg.toFixed(2)}/kg
                     </Badge>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#52655b]">
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                     {category.description}
                   </p>
                   <div className="mt-auto pt-5">
                     <Button
                       variant="outline"
-                      className="w-full h-9 border-[#d5dfd6] text-[#1a2e24]"
+                      className="h-10 w-full rounded-lg border-border bg-card text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       onClick={() => setSelectedCategory(category)}
                     >
-                      Learn More
-                      <ArrowRight className="size-3.5" />
+                      Learn more
+                      <ArrowRight className="size-4 text-muted-foreground" strokeWidth={1.75} />
                     </Button>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         )}
       </section>
 
       {/* 3. Why Choose Us */}
-      <section className="border-y border-[#e4e9e4] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="max-w-2xl space-y-2 mb-10">
-            <p className="text-sm font-semibold text-emerald-700">Why Choose Eco Cycle</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#11221a] sm:text-3xl">
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="mb-10 max-w-2xl space-y-2">
+            <p className="text-sm font-medium text-muted-foreground">Why Eco Cycle</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Built for clarity from pickup to processing
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {BENEFITS.map(({ icon: Icon, title, description }, index) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-                className="flex h-full flex-col rounded-2xl border border-[#e3e9e3] bg-[#f7f8f5] p-6"
-              >
-                <span className="mb-4 flex size-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                  <Icon className="size-5" />
-                </span>
-                <h3 className="text-base font-semibold text-[#11221a]">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52655b]">{description}</p>
-              </motion.div>
+          <div className="grid gap-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {BENEFITS.map(({ icon: Icon, title, description }) => (
+              <div key={title} className="min-w-0 space-y-3">
+                <Icon className="size-[18px] text-muted-foreground" strokeWidth={1.75} />
+                <h3 className="text-base font-semibold text-foreground">{title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* 4. How It Works (5 Steps) */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="max-w-2xl space-y-2 mb-10">
-          <p className="text-sm font-semibold text-emerald-700">How It Works</p>
-          <h2 className="text-2xl font-semibold tracking-tight text-[#11221a] sm:text-3xl">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mb-10 max-w-2xl space-y-2">
+          <p className="text-sm font-medium text-muted-foreground">How it works</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Five steps from request to verified recycling
           </h2>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {HOW_IT_WORKS_STEPS.map(({ step, icon: Icon, title, description }, index) => (
-            <motion.div
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {HOW_IT_WORKS_STEPS.map(({ step, icon: Icon, title, description }) => (
+            <div
               key={step}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: index * 0.05 }}
-              className="flex h-full flex-col rounded-2xl border border-[#e0e6e0] bg-white p-5"
+              className="flex h-full min-w-0 flex-col rounded-xl border border-border bg-card p-5"
             >
-              <div className="mb-4 flex items-center justify-between">
-                <span className="flex size-9 items-center justify-center rounded-lg bg-[#edf3ee] text-emerald-800">
-                  <Icon className="size-4" />
+              <div className="mb-5 flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">
+                  {step}
                 </span>
-                <span className="text-xs font-semibold tabular-nums text-[#7b9085]">{step}</span>
+                <Icon className="size-4 text-muted-foreground" strokeWidth={1.75} />
               </div>
-              <h3 className="text-sm font-semibold text-[#11221a]">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#52655b]">{description}</p>
-            </motion.div>
+              <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+            </div>
           ))}
         </div>
       </section>
 
       {/* 5. Recycling Awareness */}
-      <section className="border-y border-[#e4e9e4] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#dfe6df] bg-[#edf3ee]">
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="min-w-0 lg:col-span-5">
+              <div className="overflow-hidden rounded-xl border border-border bg-muted">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/recycling-sorting.jpg"
@@ -434,29 +426,30 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="space-y-6 lg:col-span-7">
-              <div className="space-y-2">
-                <p className="text-sm font-semibold text-emerald-700">Recycling Awareness</p>
-                <h2 className="text-2xl font-semibold tracking-tight text-[#11221a] sm:text-3xl">
+            <div className="min-w-0 space-y-8 lg:col-span-7">
+              <div className="space-y-3">
+                <p className="text-sm font-medium text-muted-foreground">Recycling awareness</p>
+                <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                   Better sorting at home keeps more material recyclable
                 </h2>
-                <p className="text-sm leading-relaxed text-[#52655b] max-w-2xl">
-                  Small preparation habits drastically reduce contamination so our partner centers
-                  can recover clean plastic, paper, metal, and glass instead of sending mixed loads
-                  to landfill.
+                <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
+                  Small preparation habits reduce contamination so partner centers can recover
+                  clean plastic, paper, metal, and glass instead of sending mixed loads to landfill.
                 </p>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-2">
                 {RECYCLING_TIPS.map((tip) => (
-                  <div
-                    key={tip.title}
-                    className="flex h-full items-start gap-3 rounded-xl border border-[#e5ebe5] bg-[#f7f8f5] p-4"
-                  >
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" />
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-semibold text-[#11221a]">{tip.title}</h3>
-                      <p className="text-xs leading-relaxed text-[#52655b]">{tip.description}</p>
+                  <div key={tip.title} className="flex min-w-0 items-start gap-3">
+                    <CheckCircle2
+                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                      strokeWidth={1.75}
+                    />
+                    <div className="min-w-0 space-y-1">
+                      <h3 className="text-sm font-semibold text-foreground">{tip.title}</h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {tip.description}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -467,19 +460,19 @@ export default function HomePage() {
       </section>
 
       {/* 6. Sustainability Highlights */}
-      <section className="bg-[#122a1f] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border-b border-border bg-muted">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {HIGHLIGHTS.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[#244435] bg-[#173527] p-6 space-y-2"
+                className="min-w-0 space-y-1.5 border-t border-border pt-5"
               >
-                <p className="text-3xl font-semibold tracking-tight text-emerald-300">
+                <p className="text-3xl font-semibold tracking-tight tabular-nums text-foreground">
                   {item.value}
                 </p>
-                <p className="text-sm font-semibold text-white">{item.label}</p>
-                <p className="text-xs leading-relaxed text-[#a9c2b5]">{item.detail}</p>
+                <p className="text-sm font-semibold text-foreground">{item.label}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -487,26 +480,26 @@ export default function HomePage() {
       </section>
 
       {/* 7. FAQ & Call to Action */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-3 lg:col-span-5">
-            <p className="text-sm font-semibold text-emerald-700">Frequently Asked Questions</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#11221a] sm:text-3xl">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="min-w-0 space-y-3 lg:col-span-5">
+            <p className="text-sm font-medium text-muted-foreground">Frequently asked questions</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               Answers before your first pickup
             </h2>
-            <p className="text-sm leading-relaxed text-[#52655b]">
+            <p className="max-w-[40ch] text-base leading-relaxed text-muted-foreground">
               Clear policies around rates, weighing, scheduling, and cancellations.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e0e6e0] bg-white px-5 py-2 lg:col-span-7">
+          <div className="min-w-0 rounded-xl border border-border bg-card px-6 py-1 lg:col-span-7">
             <Accordion defaultValue={["pricing"]}>
               {FAQS.map((faq) => (
                 <AccordionItem key={faq.id} value={faq.id}>
-                  <AccordionTrigger className="py-4 text-sm font-medium text-[#11221a] hover:no-underline">
+                  <AccordionTrigger className="min-h-12 py-4 text-left text-sm font-medium text-foreground hover:no-underline">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="pb-4 text-sm leading-relaxed text-[#52655b]">
+                  <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -515,34 +508,34 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-16 rounded-2xl border border-emerald-200 bg-[#edf3ee] p-8 sm:p-10">
+        <div className="mt-16 rounded-xl border border-border bg-card p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl space-y-2">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#11221a]">
+            <div className="min-w-0 max-w-xl space-y-2">
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">
                 Ready to schedule your next pickup?
               </h2>
-              <p className="text-sm leading-relaxed text-[#465b50]">
+              <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">
                 Create a free customer account or log in to book a collection slot in minutes.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Button
                 size="lg"
-                className="h-11 bg-emerald-700 px-6 text-white hover:bg-emerald-800"
+                className="h-11 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 nativeButton={false}
                 render={<Link href={pickupHref} />}
               >
-                Request Waste Pickup
-                <ArrowRight className="size-4" />
+                Request waste pickup
+                <ArrowRight className="size-4" strokeWidth={1.75} />
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="h-11 border-[#c3d3c6] bg-white px-6 text-[#1a2e24]"
+                className="h-11 rounded-lg border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 nativeButton={false}
                 render={<Link href="/about" />}
               >
-                Learn About Us
+                About Eco Cycle
               </Button>
             </div>
           </div>
