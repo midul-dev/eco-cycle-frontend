@@ -329,7 +329,7 @@ export default function MyRequestsPage() {
       {total > 0 ? (
         <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="tabular-nums">
-            Page {page} of {totalPages} ({total} total)
+            Page {page} of {totalPages} · {total} {total === 1 ? "request" : "requests"}
           </p>
           <div className="flex items-center gap-2">
             <Button

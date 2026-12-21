@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Loader2, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
@@ -65,9 +65,11 @@ function PaymentSuccessContent() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border bg-card p-10 text-center space-y-4">
-        <Loader2 className="mx-auto size-10 animate-spin text-emerald-700" />
-        <h1 className="text-xl font-semibold">Verifying your payment...</h1>
+      <div className="mx-auto max-w-lg space-y-3 rounded-xl border border-border bg-card p-8 text-center sm:p-10">
+        <Loader2 className="mx-auto size-6 animate-spin text-primary" strokeWidth={1.75} />
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          Verifying your payment
+        </h1>
         <p className="text-sm text-muted-foreground">
           Confirming transaction status directly with Stripe.
         </p>
@@ -77,26 +79,34 @@ function PaymentSuccessContent() {
 
   if (error || !result) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border bg-card p-8 text-center space-y-4">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-rose-50 text-rose-700">
-          <XCircle className="size-8" />
+      <div className="mx-auto max-w-lg space-y-5 rounded-xl border border-border bg-card p-6 text-center sm:p-8">
+        <div className="mx-auto flex size-12 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-700">
+          <XCircle className="size-6" strokeWidth={1.75} />
         </div>
-        <h1 className="text-xl font-semibold">Payment Verification Failed</h1>
-        <p className="text-sm text-muted-foreground">
-          {error ?? "Unable to confirm this payment session."}
-        </p>
-        <div className="flex flex-col gap-2 sm:flex-row sm:justify-center pt-2">
+        <div className="space-y-1.5">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">
+            Payment verification failed
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            {error ?? "Unable to confirm this payment session."}
+          </p>
+        </div>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-center">
           {sessionId ? (
-            <Button variant="outline" onClick={() => void verify()}>
-              Try Again
+            <Button
+              variant="outline"
+              className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              onClick={() => void verify()}
+            >
+              Try again
             </Button>
           ) : null}
           <Button
-            className="bg-emerald-700 text-white hover:bg-emerald-800"
+            className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             nativeButton={false}
             render={<Link href="/dashboard/requests" />}
           >
-            Back to My Requests
+            Back to my requests
           </Button>
         </div>
       </div>
@@ -107,17 +117,23 @@ function PaymentSuccessContent() {
   const isPaid = payment.status === "PAID";
 
   return (
-    <div className="mx-auto max-w-xl rounded-2xl border bg-card p-8 space-y-6">
-      <div className="text-center space-y-2">
+    <div className="mx-auto max-w-xl space-y-6 rounded-xl border border-border bg-card p-6 sm:p-8">
+      <div className="space-y-2 text-center">
         <div
-          className={`mx-auto flex size-14 items-center justify-center rounded-full ${
-            isPaid ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"
+          className={`mx-auto flex size-12 items-center justify-center rounded-full border ${
+            isPaid
+              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+              : "border-amber-200 bg-amber-50 text-amber-800"
           }`}
         >
-          <CheckCircle2 className="size-8" />
+          {isPaid ? (
+            <CheckCircle2 className="size-6" strokeWidth={1.75} />
+          ) : (
+            <Clock className="size-6" strokeWidth={1.75} />
+          )}
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {isPaid ? "Payment Confirmed" : "Payment Status Updated"}
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          {isPaid ? "Payment confirmed" : "Payment status updated"}
         </h1>
         <p className="text-sm text-muted-foreground">
           {isPaid
@@ -126,56 +142,66 @@ function PaymentSuccessContent() {
         </p>
       </div>
 
-      <div className="rounded-xl border bg-muted/20 p-5 text-sm space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Request Number</span>
-          <span className="font-semibold">{payment.requestNumber}</span>
+      <dl className="divide-y divide-border border-y border-border text-sm">
+        <div className="flex items-center justify-between gap-3 py-3">
+          <dt className="text-muted-foreground">Request number</dt>
+          <dd className="font-mono font-semibold tabular-nums text-foreground">
+            {payment.requestNumber}
+          </dd>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Amount Paid</span>
-          <span className="font-semibold text-emerald-800">
+        <div className="flex items-center justify-between gap-3 py-3">
+          <dt className="text-muted-foreground">Amount paid</dt>
+          <dd className="font-semibold tabular-nums text-foreground">
             ${payment.amount.toFixed(2)} {payment.currency.toUpperCase()}
-          </span>
+          </dd>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Status</span>
-          <Badge variant="outline" className={getPaymentStatusClassName(payment.status)}>
-            {formatStatusLabel(payment.status)}
-          </Badge>
+        <div className="flex items-center justify-between gap-3 py-3">
+          <dt className="text-muted-foreground">Status</dt>
+          <dd>
+            <Badge
+              variant="outline"
+              className={`rounded-md ${getPaymentStatusClassName(payment.status)}`}
+            >
+              {formatStatusLabel(payment.status)}
+            </Badge>
+          </dd>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Method</span>
-          <span className="capitalize">{payment.paymentMethod}</span>
+        <div className="flex items-center justify-between gap-3 py-3">
+          <dt className="text-muted-foreground">Method</dt>
+          <dd className="capitalize text-foreground">{payment.paymentMethod}</dd>
         </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-muted-foreground">Transaction ID</span>
-          <span className="font-mono text-xs truncate max-w-[220px]">
+        <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <dt className="shrink-0 text-muted-foreground">Transaction ID</dt>
+          <dd className="min-w-0 break-all font-mono text-xs text-foreground sm:text-right">
             {payment.stripePaymentIntentId ?? payment.stripeSessionId}
-          </span>
+          </dd>
         </div>
         {payment.paidAt ? (
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-muted-foreground">Paid At</span>
-            <span>{new Date(payment.paidAt).toLocaleString()}</span>
+          <div className="flex items-center justify-between gap-3 py-3">
+            <dt className="text-muted-foreground">Paid at</dt>
+            <dd className="tabular-nums text-foreground">
+              {new Date(payment.paidAt).toLocaleString()}
+            </dd>
           </div>
         ) : null}
-      </div>
+      </dl>
 
       <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-center">
         <Button
-          className="bg-emerald-700 text-white hover:bg-emerald-800"
+          className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           nativeButton={false}
           render={<Link href={`/dashboard/requests/${payment.requestId}`} />}
         >
-          View Request Details
-          <ArrowRight className="size-4" />
+          View request details
+          <ArrowRight className="size-4" strokeWidth={1.75} />
         </Button>
         <Button
           variant="outline"
+          className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           nativeButton={false}
           render={<Link href="/dashboard/payments" />}
         >
-          Payment History
+          Payment history
         </Button>
       </div>
     </div>
@@ -186,8 +212,8 @@ export default function PaymentSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-lg rounded-2xl border bg-card p-10 text-center">
-          <Loader2 className="mx-auto size-8 animate-spin text-emerald-700" />
+        <div className="mx-auto max-w-lg rounded-xl border border-border bg-card p-10 text-center">
+          <Loader2 className="mx-auto size-6 animate-spin text-primary" strokeWidth={1.75} />
         </div>
       }
     >

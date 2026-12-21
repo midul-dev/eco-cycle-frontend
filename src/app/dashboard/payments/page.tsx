@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Eye } from "lucide-react";
+import { ChevronLeft, ChevronRight, CreditCard, Eye } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -81,124 +81,187 @@ export default function PaymentHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Payment History</h1>
-        <p className="text-sm text-muted-foreground">
+      <div className="min-w-0">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          Payment history
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Review all your verified Stripe transactions and payment attempts.
         </p>
       </div>
 
       {error ? (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 flex items-center justify-between gap-4">
-          <p className="text-sm text-destructive">{error}</p>
-          <Button variant="outline" size="sm" onClick={() => void fetchPayments()}>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-4">
+          <p className="text-sm text-red-700">{error}</p>
+          <Button
+            variant="outline"
+            className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 hover:bg-red-100"
+            onClick={() => void fetchPayments()}
+          >
             Retry
           </Button>
         </div>
       ) : null}
 
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Request #</TableHead>
-              <TableHead>Transaction ID</TableHead>
-              <TableHead>Amount</TableHead>
-              <TableHead>Method</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Action</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loading ? (
-              Array.from({ length: 5 }).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell><Skeleton className="h-4 w-28" /></TableCell>
-                  <TableCell><Skeleton className="h-4 w-36" /></TableCell>
-                  <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-                  <TableCell><Skeleton className="h-4 w-16" /></TableCell>
-                  <TableCell><Skeleton className="h-4 w-24" /></TableCell>
-                  <TableCell><Skeleton className="h-5 w-16 rounded-full" /></TableCell>
-                  <TableCell className="text-right"><Skeleton className="ml-auto h-8 w-20" /></TableCell>
-                </TableRow>
-              ))
-            ) : payments.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={7} className="py-10 text-center text-muted-foreground">
-                  No payment transactions found yet.
-                </TableCell>
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-b border-border bg-muted/50 hover:bg-muted/50">
+                <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
+                  Request
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
+                  Transaction ID
+                </TableHead>
+                <TableHead className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+                  Amount
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
+                  Method
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
+                  Date
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
+                  Status
+                </TableHead>
+                <TableHead className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+                  Action
+                </TableHead>
               </TableRow>
-            ) : (
-              payments.map((payment) => {
-                const txId = payment.stripePaymentIntentId ?? payment.stripeSessionId;
-                return (
-                  <TableRow key={payment._id}>
-                    <TableCell className="font-medium whitespace-nowrap">
-                      <Link
-                        href={`/dashboard/requests/${payment.requestId}`}
-                        className="text-emerald-800 hover:underline"
-                      >
-                        {payment.requestNumber}
-                      </Link>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                Array.from({ length: 5 }).map((_, index) => (
+                  <TableRow key={index} className="border-border">
+                    <TableCell className="px-4 py-3">
+                      <Skeleton className="h-4 w-28" />
                     </TableCell>
-                    <TableCell className="font-mono text-xs text-muted-foreground max-w-[180px] truncate">
-                      {txId}
+                    <TableCell className="px-4 py-3">
+                      <Skeleton className="h-4 w-36" />
                     </TableCell>
-                    <TableCell className="font-medium whitespace-nowrap">
-                      ${payment.amount.toFixed(2)}
+                    <TableCell className="px-4 py-3">
+                      <Skeleton className="ml-auto h-4 w-16" />
                     </TableCell>
-                    <TableCell className="capitalize whitespace-nowrap">
-                      {payment.paymentMethod}
+                    <TableCell className="px-4 py-3">
+                      <Skeleton className="h-4 w-16" />
                     </TableCell>
-                    <TableCell className="whitespace-nowrap">
-                      {new Date(payment.paidAt ?? payment.createdAt).toLocaleDateString()}
+                    <TableCell className="px-4 py-3">
+                      <Skeleton className="h-4 w-24" />
                     </TableCell>
-                    <TableCell>
-                      <Badge
-                        variant="outline"
-                        className={getPaymentStatusClassName(payment.status)}
-                      >
-                        {formatStatusLabel(payment.status)}
-                      </Badge>
+                    <TableCell className="px-4 py-3">
+                      <Skeleton className="h-5 w-16 rounded-md" />
                     </TableCell>
-                    <TableCell className="text-right">
-                      <Button variant="outline" size="sm" onClick={() => setSelected(payment)}>
-                        <Eye className="size-3.5" />
-                        Details
-                      </Button>
+                    <TableCell className="px-4 py-3 text-right">
+                      <Skeleton className="ml-auto h-9 w-20 rounded-lg" />
                     </TableCell>
                   </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
+                ))
+              ) : payments.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="px-4 py-12 text-center">
+                    <div className="mx-auto flex max-w-sm flex-col items-center gap-2">
+                      <CreditCard
+                        className="size-5 text-muted-foreground"
+                        strokeWidth={1.75}
+                      />
+                      <p className="text-sm font-medium text-foreground">
+                        No payment transactions yet
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Completed and attempted payments for collected pickups appear here.
+                      </p>
+                      <Button
+                        variant="outline"
+                        className="mt-2 h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-muted"
+                        nativeButton={false}
+                        render={<Link href="/dashboard/requests" />}
+                      >
+                        View my requests
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                payments.map((payment) => {
+                  const txId = payment.stripePaymentIntentId ?? payment.stripeSessionId;
+                  return (
+                    <TableRow
+                      key={payment._id}
+                      className="border-border transition-colors hover:bg-muted/40"
+                    >
+                      <TableCell className="whitespace-nowrap px-4 py-3 font-mono text-sm font-medium tabular-nums">
+                        <Link
+                          href={`/dashboard/requests/${payment.requestId}`}
+                          className="rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {payment.requestNumber}
+                        </Link>
+                      </TableCell>
+                      <TableCell className="max-w-[180px] truncate px-4 py-3 font-mono text-xs text-muted-foreground">
+                        {txId}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap px-4 py-3 text-right text-sm font-medium tabular-nums text-foreground">
+                        ${payment.amount.toFixed(2)}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap px-4 py-3 text-sm capitalize text-muted-foreground">
+                        {payment.paymentMethod}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap px-4 py-3 text-sm tabular-nums text-foreground">
+                        {new Date(payment.paidAt ?? payment.createdAt).toLocaleDateString()}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap px-4 py-3">
+                        <Badge
+                          variant="outline"
+                          className={`rounded-md ${getPaymentStatusClassName(payment.status)}`}
+                        >
+                          {formatStatusLabel(payment.status)}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap px-4 py-3 text-right">
+                        <Button
+                          variant="outline"
+                          className="h-9 rounded-lg border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          onClick={() => setSelected(payment)}
+                        >
+                          <Eye className="size-4 text-muted-foreground" strokeWidth={1.75} />
+                          Details
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       {total > 0 ? (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-muted-foreground">
-          <p>
-            Page {page} of {totalPages} ({total} total)
+        <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p className="tabular-nums">
+            Page {page} of {totalPages} · {total}{" "}
+            {total === 1 ? "transaction" : "transactions"}
           </p>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
-              size="sm"
+              className="h-10 rounded-lg border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               disabled={page <= 1 || loading}
               onClick={() => setPage((prev) => Math.max(1, prev - 1))}
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft className="size-4" strokeWidth={1.75} />
               Previous
             </Button>
             <Button
               variant="outline"
-              size="sm"
+              className="h-10 rounded-lg border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               disabled={page >= totalPages || loading}
               onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
             >
               Next
-              <ChevronRight className="size-4" />
+              <ChevronRight className="size-4" strokeWidth={1.75} />
             </Button>
           </div>
         </div>
@@ -210,58 +273,71 @@ export default function PaymentHistoryPage() {
           if (!open) setSelected(null);
         }}
       >
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md border border-border shadow-sm">
           {selected ? (
             <>
               <DialogHeader>
-                <div className="flex items-center gap-2 pr-6">
-                  <DialogTitle>Transaction Details</DialogTitle>
+                <div className="flex flex-wrap items-center gap-2 pr-6">
+                  <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+                    Transaction details
+                  </DialogTitle>
                   <Badge
                     variant="outline"
-                    className={getPaymentStatusClassName(selected.status)}
+                    className={`rounded-md ${getPaymentStatusClassName(selected.status)}`}
                   >
                     {formatStatusLabel(selected.status)}
                   </Badge>
                 </div>
-                <DialogDescription>Request {selected.requestNumber}</DialogDescription>
+                <DialogDescription className="font-mono text-xs tabular-nums">
+                  Request {selected.requestNumber}
+                </DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-2.5 text-sm rounded-lg border bg-muted/20 p-4">
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Amount</span>
-                  <span className="font-semibold">
+              <dl className="divide-y divide-border border-y border-border text-sm">
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <dt className="text-muted-foreground">Amount</dt>
+                  <dd className="font-semibold tabular-nums text-foreground">
                     ${selected.amount.toFixed(2)} {selected.currency.toUpperCase()}
-                  </span>
+                  </dd>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Method</span>
-                  <span className="capitalize">{selected.paymentMethod}</span>
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <dt className="text-muted-foreground">Method</dt>
+                  <dd className="capitalize text-foreground">{selected.paymentMethod}</dd>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Created</span>
-                  <span>{new Date(selected.createdAt).toLocaleString()}</span>
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <dt className="text-muted-foreground">Created</dt>
+                  <dd className="tabular-nums text-foreground">
+                    {new Date(selected.createdAt).toLocaleString()}
+                  </dd>
                 </div>
                 {selected.paidAt ? (
-                  <div className="flex justify-between gap-2">
-                    <span className="text-muted-foreground">Paid At</span>
-                    <span>{new Date(selected.paidAt).toLocaleString()}</span>
+                  <div className="flex items-center justify-between gap-3 py-2.5">
+                    <dt className="text-muted-foreground">Paid at</dt>
+                    <dd className="tabular-nums text-foreground">
+                      {new Date(selected.paidAt).toLocaleString()}
+                    </dd>
                   </div>
                 ) : null}
-                <div className="border-t pt-2.5 space-y-1">
-                  <p className="text-xs text-muted-foreground">Stripe Session ID</p>
-                  <p className="font-mono text-xs break-all">{selected.stripeSessionId}</p>
+                <div className="space-y-1 py-2.5">
+                  <dt className="text-xs text-muted-foreground">Stripe session ID</dt>
+                  <dd className="break-all font-mono text-xs text-foreground">
+                    {selected.stripeSessionId}
+                  </dd>
                 </div>
                 {selected.stripePaymentIntentId ? (
-                  <div className="space-y-1">
-                    <p className="text-xs text-muted-foreground">Payment Intent ID</p>
-                    <p className="font-mono text-xs break-all">{selected.stripePaymentIntentId}</p>
+                  <div className="space-y-1 py-2.5">
+                    <dt className="text-xs text-muted-foreground">Payment intent ID</dt>
+                    <dd className="break-all font-mono text-xs text-foreground">
+                      {selected.stripePaymentIntentId}
+                    </dd>
                   </div>
                 ) : null}
-              </div>
+              </dl>
 
-              <DialogFooter>
+              <DialogFooter className="gap-2">
                 <Button
                   variant="outline"
+                  className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-muted"
                   nativeButton={false}
                   render={
                     <Link
@@ -270,9 +346,14 @@ export default function PaymentHistoryPage() {
                     />
                   }
                 >
-                  Open Request
+                  Open request
                 </Button>
-                <Button onClick={() => setSelected(null)}>Close</Button>
+                <Button
+                  className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                  onClick={() => setSelected(null)}
+                >
+                  Close
+                </Button>
               </DialogFooter>
             </>
           ) : null}
