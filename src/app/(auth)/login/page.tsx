@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { authClient, signIn } from "@/lib/auth-client";
@@ -86,10 +87,13 @@ function LoginContent() {
     });
 
     if (error) {
-      setServerError(error.message ?? "Invalid email or password");
+      const message = error.message ?? "Invalid email or password";
+      setServerError(message);
+      toast.error(message);
       return;
     }
 
+    toast.success("Logged in successfully");
     const { data: sessionData } = await authClient.getSession();
     const targetPath = resolvePostLoginPath(sessionData?.user?.role, callbackUrl);
     router.replace(targetPath);
@@ -105,7 +109,9 @@ function LoginContent() {
     });
 
     if (error) {
-      setServerError(error.message ?? "Google sign-in failed");
+      const message = error.message ?? "Google sign-in failed";
+      setServerError(message);
+      toast.error(message);
       setGoogleLoading(false);
     }
   }

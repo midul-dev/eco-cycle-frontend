@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { signIn, signUp } from "@/lib/auth-client";
@@ -96,10 +97,13 @@ export default function RegisterPage() {
     });
 
     if (error) {
-      setServerError(error.message ?? "Could not create account");
+      const message = error.message ?? "Could not create account";
+      setServerError(message);
+      toast.error(message);
       return;
     }
 
+    toast.success("Account created successfully");
     router.replace("/dashboard");
     router.refresh();
   }
@@ -113,7 +117,9 @@ export default function RegisterPage() {
     });
 
     if (error) {
-      setServerError(error.message ?? "Google sign-in failed");
+      const message = error.message ?? "Google sign-in failed";
+      setServerError(message);
+      toast.error(message);
       setGoogleLoading(false);
     }
   }

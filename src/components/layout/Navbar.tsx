@@ -4,6 +4,7 @@ import { ChevronDown, LayoutDashboard, Leaf, LogOut, Menu, User } from "lucide-r
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { cn } from "cn";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -57,7 +58,12 @@ export function Navbar() {
 
   async function handleLogout() {
     setMobileOpen(false);
-    await signOut();
+    const { error } = await signOut();
+    if (error) {
+      toast.error(error.message ?? "Could not log out");
+      return;
+    }
+    toast.success("Logged out successfully");
     router.push("/login");
     router.refresh();
   }
