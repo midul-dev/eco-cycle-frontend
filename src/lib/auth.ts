@@ -20,11 +20,12 @@ const globalForMongo = globalThis as typeof globalThis & {
 };
 
 export const mongoClient =
-  globalForMongo.__ecoCycleMongoClient ?? new MongoClient(mongoUri);
+  globalForMongo.__ecoCycleMongoClient ??
+  new MongoClient(mongoUri, {
+    serverSelectionTimeoutMS: 10000,
+  });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForMongo.__ecoCycleMongoClient = mongoClient;
-}
+globalForMongo.__ecoCycleMongoClient = mongoClient;
 
 export const db = mongoClient.db("eco-cycle");
 
