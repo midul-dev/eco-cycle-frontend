@@ -1,23 +1,27 @@
 import { ArrowRight, Building2, Home, Leaf, ShieldCheck, Target, Truck } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const PILLARS = [
   {
+    step: "01",
     icon: Home,
-    title: "Households & Customers",
+    title: "Households and customers",
     description:
       "Schedule pickups in minutes, choose waste categories clearly, track request status, and pay transparent weight-verified fees online.",
   },
   {
+    step: "02",
     icon: Truck,
-    title: "Field Operators",
+    title: "Field operators",
     description:
       "Receive assigned jobs, confirm pickup schedules, weigh collected items accurately, and document collection proof and recycling outcomes.",
   },
   {
+    step: "03",
     icon: Building2,
-    title: "Recycling Centers",
+    title: "Recycling centers",
     description:
       "Partner facilities process sorted streams so recyclable weight is separated, recorded, and kept out of local landfills.",
   },
@@ -26,19 +30,19 @@ const PILLARS = [
 const COMMITMENTS = [
   {
     icon: Target,
-    title: "Our Mission",
+    title: "Our mission",
     description:
-      "Make responsible waste disposal effortless, traceable, and fair for urban neighborhoods by replacing informal guesswork with structured pickups.",
+      "Make responsible waste disposal straightforward, traceable, and fair for urban neighborhoods by replacing informal guesswork with structured pickups.",
   },
   {
     icon: Leaf,
-    title: "Our Vision",
+    title: "Our vision",
     description:
       "Build cleaner cities where household recyclables routinely return into productive material loops instead of overflowing dumpsites.",
   },
   {
     icon: ShieldCheck,
-    title: "Environmental Commitment",
+    title: "Environmental commitment",
     description:
       "Every collection tracks actual collected weight alongside recyclable and non-recyclable totals so diversion progress stays honest and measurable.",
   },
@@ -46,49 +50,52 @@ const COMMITMENTS = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#f7f8f5]">
-      <section className="border-b border-[#e4e9e4] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-5 lg:col-span-7">
-              <p className="text-sm font-semibold text-emerald-700">About Eco Cycle</p>
-              <h1 className="text-3xl font-semibold tracking-tight text-[#11221a] sm:text-4xl lg:text-5xl">
+    <div className="bg-background">
+      {/* Header */}
+      <section className="border-b border-border bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="min-w-0 space-y-5 lg:col-span-5">
+              <p className="text-sm font-medium text-muted-foreground">About Eco Cycle</p>
+              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
                 Connecting communities to accountable recycling
               </h1>
-              <p className="text-base leading-relaxed text-[#4f6258] max-w-2xl">
-                Eco Cycle is a smart waste collection and recycling coordination platform designed
-                to close the gap between household waste generation, scheduled pickup crews, and
-                verified processing facilities.
+              <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground">
+                Eco Cycle coordinates doorstep waste collection between households, scheduled field
+                operators, and verified recycling centers.
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                 <Button
                   size="lg"
-                  className="h-10 bg-emerald-700 text-white hover:bg-emerald-800 px-5"
+                  className="h-11 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   nativeButton={false}
                   render={<Link href="/services" />}
                 >
-                  Explore Services
-                  <ArrowRight className="size-4" />
+                  Explore services
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-10 border-[#cfd9d0] px-5"
+                  className="h-11 rounded-lg border-border bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   nativeButton={false}
                   render={<Link href="/waste-categories" />}
                 >
-                  View Waste Categories
+                  View categories
                 </Button>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#e0e6e0] bg-[#edf3ee]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/recycling-sorting.jpg"
-                  alt="Neatly sorted household plastic, cardboard, glass, and aluminum recyclables"
-                  className="aspect-[4/3] w-full object-cover"
+            <div className="min-w-0 lg:col-span-7">
+              <div className="overflow-hidden rounded-xl border border-border bg-muted">
+                <Image
+                  src="/images/about-us.jpeg"
+                  alt="Solar-canopied community recycling station with sorted bins for cardboard, paper, glass, plastic, and organic waste"
+                  width={2688}
+                  height={1512}
+                  priority
+                  sizes="(min-width: 1024px) 640px, 100vw"
+                  className="block h-auto w-full object-cover"
                 />
               </div>
             </div>
@@ -96,65 +103,69 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-6 md:grid-cols-3">
+      {/* Mission, Vision, Commitment */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid gap-8 md:grid-cols-3">
           {COMMITMENTS.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="flex h-full flex-col rounded-2xl border border-[#e0e6e0] bg-white p-6"
-            >
-              <span className="mb-4 flex size-10 items-center justify-center rounded-xl bg-[#edf3ee] text-emerald-800">
-                <Icon className="size-5" />
-              </span>
-              <h2 className="text-lg font-semibold text-[#11221a]">{title}</h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#52655b]">{description}</p>
+            <div key={title} className="min-w-0 space-y-3 border-t border-border pt-6">
+              <Icon className="size-[18px] text-muted-foreground" strokeWidth={1.75} />
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">{title}</h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-[#e4e9e4] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2 mb-10">
-            <p className="text-sm font-semibold text-emerald-700">How We Connect Everyone</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#11221a] sm:text-3xl">
+      {/* Three-Party Coordination */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="mb-10 max-w-2xl space-y-2">
+            <p className="text-sm font-medium text-muted-foreground">How we connect everyone</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               One transparent chain from doorstep to recycling center
             </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {PILLARS.map(({ icon: Icon, title, description }, index) => (
+            {PILLARS.map(({ step, icon: Icon, title, description }) => (
               <div
                 key={title}
-                className="flex h-full flex-col rounded-2xl bg-[#f7f8f5] border border-[#e4e9e4] p-6"
+                className="flex h-full min-w-0 flex-col rounded-xl border border-border bg-background p-6"
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                    <Icon className="size-5" />
+                <div className="mb-5 flex items-center justify-between gap-2">
+                  <Icon className="size-[18px] text-muted-foreground" strokeWidth={1.75} />
+                  <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">
+                    {step}
                   </span>
-                  <span className="text-sm font-semibold text-[#7a8f84]">0{index + 1}</span>
                 </div>
-                <h3 className="text-base font-semibold text-[#11221a]">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#52655b]">{description}</p>
+                <h3 className="text-base font-semibold text-foreground">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div id="privacy" className="scroll-mt-24 rounded-2xl border border-[#e0e6e0] bg-white p-6 space-y-2">
-            <h2 className="text-base font-semibold text-[#11221a]">Privacy Policy</h2>
-            <p className="text-sm leading-relaxed text-[#52655b]">
+      {/* Policies */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div
+            id="privacy"
+            className="min-w-0 scroll-mt-24 space-y-2 rounded-xl border border-border bg-card p-6 sm:p-8"
+          >
+            <h2 className="text-base font-semibold text-foreground">Privacy policy</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
               Eco Cycle stores only the contact, address, and pickup details needed to coordinate
               collections and billing. Account credentials are secured by Better Auth, and payment
               details are processed directly through Stripe.
             </p>
           </div>
-          <div id="terms" className="scroll-mt-24 rounded-2xl border border-[#e0e6e0] bg-white p-6 space-y-2">
-            <h2 className="text-base font-semibold text-[#11221a]">Terms of Service</h2>
-            <p className="text-sm leading-relaxed text-[#52655b]">
+          <div
+            id="terms"
+            className="min-w-0 scroll-mt-24 space-y-2 rounded-xl border border-border bg-card p-6 sm:p-8"
+          >
+            <h2 className="text-base font-semibold text-foreground">Terms of service</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
               Customers are responsible for listing accurate waste types and ensuring safe access
               during scheduled slots. Final collection fees are calculated strictly from verified
               actual weight multiplied by the rate captured at request creation.
