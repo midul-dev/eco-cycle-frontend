@@ -57,7 +57,7 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="min-w-0 space-y-5 lg:col-span-5">
               <p className="text-sm font-medium text-muted-foreground">About Eco Cycle</p>
-              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 Connecting communities to accountable recycling
               </h1>
               <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground">
@@ -87,7 +87,7 @@ export default function AboutPage() {
             </div>
 
             <div className="min-w-0 lg:col-span-7">
-              <div className="overflow-hidden rounded-xl border border-border bg-muted">
+              <div className="aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
                   src="/images/about-us.jpeg"
                   alt="Solar-canopied community recycling station with sorted bins for cardboard, paper, glass, plastic, and organic waste"
@@ -95,7 +95,7 @@ export default function AboutPage() {
                   height={1512}
                   priority
                   sizes="(min-width: 1024px) 640px, 100vw"
-                  className="block h-auto w-full object-cover"
+                  className="block h-full w-full object-cover"
                 />
               </div>
             </div>

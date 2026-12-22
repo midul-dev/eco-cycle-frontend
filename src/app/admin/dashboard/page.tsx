@@ -1088,7 +1088,7 @@ export default function AdminDashboardPage() {
                       <div className="h-full bg-destructive" style={{ width: `${cancelledPct}%` }} />
                     ) : null}
                   </div>
-                  <div className="grid grid-cols-3 gap-2 text-xs">
+                  <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
                     <div className="min-w-0">
                       <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                         <span className="size-2 shrink-0 rounded-full bg-primary" />

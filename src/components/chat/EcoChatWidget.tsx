@@ -110,7 +110,7 @@ export function EcoChatWidget() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Close chat"
             >
               <X className="size-4" strokeWidth={1.75} />

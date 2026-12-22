@@ -170,7 +170,7 @@ export default function ServicesPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="min-w-0 space-y-5 lg:col-span-6">
               <p className="text-sm font-medium text-muted-foreground">Our services</p>
-              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 Structured waste collection and verified recycling
               </h1>
               <p className="max-w-[52ch] text-base leading-relaxed text-muted-foreground">
@@ -220,45 +220,47 @@ export default function ServicesPage() {
                   </Badge>
                 </div>
 
-                <div className="border-t border-border py-4">
-                  <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 text-xs font-medium text-muted-foreground sm:gap-x-5">
-                    <span>Material</span>
-                    <span className="text-right">Weight</span>
-                    <span className="text-right">Rate</span>
-                    <span className="text-right">Amount</span>
-                  </div>
-                  <ul className="space-y-2 text-xs sm:text-sm">
-                    {SAMPLE_ITEMS.map((item) => (
-                      <li
-                        key={item.name}
-                        className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 tabular-nums sm:gap-x-5"
-                      >
-                        <span className="min-w-0 truncate font-medium text-foreground">
-                          {item.name}
-                        </span>
-                        <span className="whitespace-nowrap text-right text-muted-foreground">
-                          {item.weightKg.toFixed(1)} kg
-                        </span>
-                        <span className="whitespace-nowrap text-right text-muted-foreground">
-                          ${item.rate.toFixed(2)}
-                        </span>
-                        <span className="whitespace-nowrap text-right font-medium text-foreground">
-                          ${item.subtotal.toFixed(2)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 border-t border-border pt-3 text-xs tabular-nums sm:gap-x-5 sm:text-sm">
-                    <span className="min-w-0 font-semibold text-foreground">
-                      Verified total
-                    </span>
-                    <span className="whitespace-nowrap text-right font-medium text-foreground">
-                      {SAMPLE_TOTAL_KG.toFixed(1)} kg
-                    </span>
-                    <span className="whitespace-nowrap text-right text-muted-foreground">—</span>
-                    <span className="whitespace-nowrap text-right font-semibold text-foreground">
-                      ${SAMPLE_TOTAL_FEE.toFixed(2)}
-                    </span>
+                <div className="overflow-x-auto border-t border-border py-4">
+                  <div className="min-w-[272px]">
+                    <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 text-xs font-medium text-muted-foreground sm:gap-x-5">
+                      <span>Material</span>
+                      <span className="text-right">Weight</span>
+                      <span className="text-right">Rate</span>
+                      <span className="text-right">Amount</span>
+                    </div>
+                    <ul className="space-y-2 text-xs sm:text-sm">
+                      {SAMPLE_ITEMS.map((item) => (
+                        <li
+                          key={item.name}
+                          className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 tabular-nums sm:gap-x-5"
+                        >
+                          <span className="min-w-0 truncate font-medium text-foreground">
+                            {item.name}
+                          </span>
+                          <span className="whitespace-nowrap text-right text-muted-foreground">
+                            {item.weightKg.toFixed(1)} kg
+                          </span>
+                          <span className="whitespace-nowrap text-right text-muted-foreground">
+                            ${item.rate.toFixed(2)}
+                          </span>
+                          <span className="whitespace-nowrap text-right font-medium text-foreground">
+                            ${item.subtotal.toFixed(2)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 border-t border-border pt-3 text-xs tabular-nums sm:gap-x-5 sm:text-sm">
+                      <span className="min-w-0 font-semibold text-foreground">
+                        Verified total
+                      </span>
+                      <span className="whitespace-nowrap text-right font-medium text-foreground">
+                        {SAMPLE_TOTAL_KG.toFixed(1)} kg
+                      </span>
+                      <span className="whitespace-nowrap text-right text-muted-foreground">—</span>
+                      <span className="whitespace-nowrap text-right font-semibold text-foreground">
+                        ${SAMPLE_TOTAL_FEE.toFixed(2)}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -398,14 +400,14 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <figure className="min-w-0 lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-border bg-muted">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
                   src="/images/our-service.jpeg"
                   alt="Sorted clear plastic bottles, flattened cardboard, glass jars, and aluminum cans arranged in rows"
                   width={1152}
                   height={864}
                   sizes="(min-width: 1024px) 440px, 100vw"
-                  className="block h-auto w-full object-cover"
+                  className="block h-full w-full object-cover"
                 />
               </div>
               <figcaption className="mt-3 text-xs text-muted-foreground">

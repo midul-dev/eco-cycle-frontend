@@ -88,7 +88,7 @@ export function Navbar() {
           <span className="text-base font-semibold">Eco Cycle</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const isActive =
               link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -97,7 +97,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  "inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   isActive
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -109,7 +109,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           {isPending ? (
             <Skeleton className="h-10 w-36 rounded-lg" />
           ) : user ? (
@@ -144,7 +144,10 @@ export function Navbar() {
                   <ChevronDown className="size-4 text-muted-foreground" strokeWidth={1.75} />
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-56 border border-border shadow-sm">
+                <DropdownMenuContent
+                  align="end"
+                  className="w-56 max-w-[calc(100vw-2rem)] border border-border shadow-sm"
+                >
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="font-normal">
                       <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
@@ -172,7 +175,7 @@ export function Navbar() {
             <>
               <Link
                 href={loginHref}
-                className="rounded-lg px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Log in
               </Link>
@@ -194,7 +197,7 @@ export function Navbar() {
               <Button
                 variant="outline"
                 size="icon"
-                className="size-10 rounded-lg border-border bg-card text-foreground hover:bg-muted md:hidden"
+                className="size-10 shrink-0 rounded-lg border-border bg-card text-foreground hover:bg-muted lg:hidden"
                 aria-label="Open navigation menu"
               />
             }
@@ -202,8 +205,11 @@ export function Navbar() {
             <Menu className="size-4" strokeWidth={1.75} />
           </SheetTrigger>
 
-          <SheetContent side="right" className="flex w-[85vw] max-w-xs flex-col border-l border-border p-0">
-            <SheetHeader className="border-b border-border px-5 py-4">
+          <SheetContent
+            side="right"
+            className="flex w-[85vw] max-w-xs flex-col border-l border-border p-0"
+          >
+            <SheetHeader className="shrink-0 border-b border-border px-5 py-4">
               <SheetTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Leaf className="size-4" strokeWidth={1.75} />
@@ -212,7 +218,7 @@ export function Navbar() {
               </SheetTitle>
             </SheetHeader>
 
-            <nav className="flex-1 space-y-1 p-4" aria-label="Mobile navigation">
+            <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-4" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);

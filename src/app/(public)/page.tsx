@@ -188,7 +188,7 @@ export default function HomePage() {
                 <span className="truncate">Doorstep waste pickup and recycling</span>
               </div>
 
-              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 Doorstep pickups with weight-verified recycling
               </h1>
 
@@ -218,7 +218,7 @@ export default function HomePage() {
                 </Button>
               </div>
 
-              <dl className="grid grid-cols-3 gap-3 border-t border-border pt-6 sm:gap-4">
+              <dl className="grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-3">
                 <div className="min-w-0 space-y-1">
                   <dt className="text-xs text-muted-foreground">Workflow</dt>
                   <dd className="text-sm font-semibold tabular-nums text-foreground">
@@ -231,7 +231,7 @@ export default function HomePage() {
                     Per kg rate
                   </dd>
                 </div>
-                <div className="min-w-0 space-y-1">
+                <div className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
                   <dt className="text-xs text-muted-foreground">Payments</dt>
                   <dd className="text-sm font-semibold text-foreground">Stripe</dd>
                 </div>
@@ -244,7 +244,7 @@ export default function HomePage() {
               transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="min-w-0 lg:col-span-7"
             >
-              <div className="relative overflow-hidden rounded-xl border border-border bg-muted">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
                   src="/images/hero-recycling.jpg"
                   alt="Eco Cycle waste collection truck and operators sorting household recycling bins"
@@ -252,7 +252,7 @@ export default function HomePage() {
                   height={1512}
                   priority
                   sizes="(min-width: 1024px) 640px, 100vw"
-                  className="block h-auto w-full object-cover"
+                  className="block h-full w-full object-cover"
                 />
                 <div className="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-900 backdrop-blur-sm sm:bottom-4 sm:left-4">
                   <Scale className="size-4 shrink-0 text-slate-600" strokeWidth={1.75} />

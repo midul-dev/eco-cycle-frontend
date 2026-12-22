@@ -480,7 +480,7 @@ export default function AdminRequestsPage() {
                           {canApprove ? (
                             <Button
                               variant="outline"
-                              className="h-9 rounded-lg border-emerald-200 bg-card px-3 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50"
+                              className="h-10 rounded-lg border-emerald-200 bg-card px-3 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50 sm:h-9"
                               onClick={() => openApprove(request)}
                             >
                               <CheckCircle2 className="size-3.5" strokeWidth={1.75} />
@@ -490,7 +490,7 @@ export default function AdminRequestsPage() {
                           {canReassign ? (
                             <Button
                               variant="outline"
-                              className="h-9 rounded-lg border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                              className="h-10 rounded-lg border-border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:h-9"
                               onClick={() => openReassign(request)}
                             >
                               <RefreshCw className="size-3.5" strokeWidth={1.75} />

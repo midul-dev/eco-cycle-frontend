@@ -100,7 +100,7 @@ export function AdminShell({ user, children }: AdminShellProps) {
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-border bg-card transition-transform lg:static lg:h-full lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] shrink-0 flex-col border-r border-border bg-card transition-transform lg:static lg:h-full lg:max-w-none lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -217,7 +217,10 @@ export function AdminShell({ user, children }: AdminShellProps) {
                 <ChevronDown className="size-4 text-muted-foreground" strokeWidth={1.75} />
               </DropdownMenuTrigger>
 
-              <DropdownMenuContent align="end" className="w-56 border border-border shadow-sm">
+              <DropdownMenuContent
+                align="end"
+                className="w-56 max-w-[calc(100vw-2rem)] border border-border shadow-sm"
+              >
                 <DropdownMenuGroup>
                   <DropdownMenuLabel className="font-normal">
                     <p className="truncate text-sm font-medium text-foreground">{user.name}</p>
@@ -251,7 +254,7 @@ export function AdminShell({ user, children }: AdminShellProps) {
           </div>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-x-clip overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">
           {children}
         </main>
       </div>

@@ -115,44 +115,47 @@ export function NotificationBell() {
         render={
           <Button
             variant="outline"
-            size="icon-sm"
-            className="relative"
+            size="icon"
+            className="relative size-10 rounded-lg border-border bg-card text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
           />
         }
       >
-        <Bell className="size-4" />
+        <Bell className="size-4 text-muted-foreground" strokeWidth={1.75} />
         {unreadCount > 0 ? (
-          <span className="absolute -right-1.5 -top-1.5 flex min-w-4 h-4 items-center justify-center rounded-full bg-emerald-700 px-1 text-[10px] font-semibold leading-none text-white">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none tabular-nums text-primary-foreground">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         ) : null}
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-80 sm:w-96 p-0">
-        <div className="flex items-center justify-between border-b px-3.5 py-2.5">
-          <div>
-            <p className="text-sm font-semibold">Notifications</p>
-            <p className="text-xs text-muted-foreground">
+      <DropdownMenuContent
+        align="end"
+        className="w-[min(24rem,calc(100vw-2rem))] rounded-xl border border-border bg-card p-0 shadow-sm"
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-foreground">Notifications</p>
+            <p className="text-xs tabular-nums text-muted-foreground">
               {unreadCount > 0 ? `${unreadCount} unread` : "All caught up"}
             </p>
           </div>
           {unreadCount > 0 ? (
             <Button
               variant="ghost"
-              size="xs"
+              className="h-9 shrink-0 rounded-lg px-2.5 text-xs font-medium text-foreground hover:bg-muted"
               disabled={markingAll}
               onClick={() => void handleMarkAllRead()}
             >
-              <CheckCheck className="size-3.5" />
+              <CheckCheck className="size-3.5" strokeWidth={1.75} />
               Mark all read
             </Button>
           ) : null}
         </div>
 
-        <div className="max-h-96 overflow-y-auto divide-y">
+        <div className="max-h-[min(24rem,calc(100dvh-10rem))] divide-y divide-slate-100 overflow-y-auto">
           {loading ? (
-            <div className="space-y-3 p-3.5">
+            <div className="space-y-3 p-4">
               {Array.from({ length: 3 }).map((_, index) => (
                 <div key={index} className="space-y-1.5">
                   <Skeleton className="h-4 w-1/2" />
@@ -162,7 +165,7 @@ export function NotificationBell() {
             </div>
           ) : notifications.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm text-muted-foreground">
-              No notifications yet.
+              No notifications yet
             </div>
           ) : (
             notifications.map((item) => (
@@ -171,14 +174,14 @@ export function NotificationBell() {
                 type="button"
                 onClick={() => void handleMarkRead(item)}
                 className={cn(
-                  "flex w-full items-start gap-2.5 px-3.5 py-3 text-left transition-colors hover:bg-muted/60",
-                  !item.isRead && "bg-emerald-50/50",
+                  "flex min-h-11 w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-muted/60",
+                  !item.isRead && "bg-muted/40",
                 )}
               >
                 <span
                   className={cn(
                     "mt-1.5 size-2 shrink-0 rounded-full",
-                    item.isRead ? "bg-transparent" : "bg-emerald-600",
+                    item.isRead ? "bg-transparent" : "bg-primary",
                   )}
                   aria-hidden="true"
                 />
@@ -187,12 +190,14 @@ export function NotificationBell() {
                     <p
                       className={cn(
                         "text-xs leading-snug",
-                        item.isRead ? "font-medium text-foreground/80" : "font-semibold text-foreground",
+                        item.isRead
+                          ? "font-medium text-foreground/80"
+                          : "font-semibold text-foreground",
                       )}
                     >
                       {item.title}
                     </p>
-                    <span className="shrink-0 text-[10px] text-muted-foreground">
+                    <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
                       {formatTimeAgo(item.createdAt)}
                     </span>
                   </div>

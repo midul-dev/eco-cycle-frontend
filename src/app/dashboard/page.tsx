@@ -303,8 +303,7 @@ export default function CustomerDashboardPage() {
           <p className="text-sm text-red-700">{error}</p>
           <Button
             variant="outline"
-            size="sm"
-            className="h-9 rounded-lg border-red-200 bg-card text-red-700 hover:bg-red-100"
+            className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 hover:bg-red-100"
             onClick={() => void fetchAnalytics()}
           >
             Retry
@@ -604,7 +603,7 @@ export default function CustomerDashboardPage() {
                         />
                       ) : null}
                     </div>
-                    <div className="grid grid-cols-3 gap-2 text-xs">
+                    <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
                       <div className="min-w-0">
                         <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                           <span className="size-2 shrink-0 rounded-full bg-primary" />
@@ -663,7 +662,7 @@ export default function CustomerDashboardPage() {
                         <YAxis
                           type="category"
                           dataKey="label"
-                          width={108}
+                          width={92}
                           tick={{ fontSize: 11, fill: "#0F172A" }}
                           axisLine={false}
                           tickLine={false}

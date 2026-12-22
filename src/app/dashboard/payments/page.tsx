@@ -105,7 +105,7 @@ export default function PaymentHistoryPage() {
 
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="min-w-[720px]">
             <TableHeader>
               <TableRow className="border-b border-border bg-muted/50 hover:bg-muted/50">
                 <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
@@ -222,7 +222,7 @@ export default function PaymentHistoryPage() {
                       <TableCell className="whitespace-nowrap px-4 py-3 text-right">
                         <Button
                           variant="outline"
-                          className="h-9 rounded-lg border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          className="h-10 rounded-lg border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-9"
                           onClick={() => setSelected(payment)}
                         >
                           <Eye className="size-4 text-muted-foreground" strokeWidth={1.75} />

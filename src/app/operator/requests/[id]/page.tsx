@@ -361,7 +361,7 @@ export default function OperatorRequestDetailPage() {
           </h2>
         </div>
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="min-w-[540px]">
             <TableHeader>
               <TableRow className="border-b border-border bg-muted/50 hover:bg-muted/50">
                 <TableHead className="px-5 py-3 text-xs font-medium text-muted-foreground">

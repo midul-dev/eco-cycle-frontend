@@ -248,8 +248,12 @@ export default function RequestDetailPage() {
             </div>
           </div>
         ) : (
-          <div className="overflow-x-auto pb-1">
-            <ol className="flex min-w-[640px] items-center justify-between gap-2">
+          <>
+            <p className="text-xs text-muted-foreground sm:hidden">
+              Swipe horizontally to view all progress steps
+            </p>
+            <div className="overflow-x-auto pb-1">
+              <ol className="flex min-w-[640px] items-center justify-between gap-2">
               {REQUEST_TIMELINE_STEPS.map((status, index) => {
                 const isCompletedAll = request.requestStatus === "COMPLETED";
                 const isDone = isCompletedAll || currentStepIndex > index;
@@ -292,7 +296,8 @@ export default function RequestDetailPage() {
                 );
               })}
             </ol>
-          </div>
+            </div>
+          </>
         )}
       </div>
 
@@ -405,7 +410,7 @@ export default function RequestDetailPage() {
           <h2 className="text-sm font-semibold text-foreground">Waste items</h2>
         </div>
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="min-w-[540px]">
             <TableHeader>
               <TableRow className="border-b border-border bg-muted/50 hover:bg-muted/50">
                 <TableHead className="px-5 py-3 text-xs font-medium text-muted-foreground">

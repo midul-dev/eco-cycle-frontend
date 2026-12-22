@@ -55,8 +55,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-card text-foreground">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-16 sm:px-6 lg:px-8 lg:pb-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="min-w-0 space-y-4">
             <Link
               href="/"
@@ -199,11 +199,17 @@ export function Footer() {
           <p className="tabular-nums">
             &copy; {new Date().getFullYear()} Eco Cycle. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
-            <Link href="/about#privacy" className="transition-colors hover:text-foreground">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              href="/about#privacy"
+              className="inline-flex min-h-10 items-center transition-colors hover:text-foreground sm:min-h-0"
+            >
               Privacy policy
             </Link>
-            <Link href="/about#terms" className="transition-colors hover:text-foreground">
+            <Link
+              href="/about#terms"
+              className="inline-flex min-h-10 items-center transition-colors hover:text-foreground sm:min-h-0"
+            >
               Terms of service
             </Link>
           </div>

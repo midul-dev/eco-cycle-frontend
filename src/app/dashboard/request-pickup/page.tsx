@@ -381,8 +381,7 @@ export default function RequestPickupPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  size="sm"
-                  className="h-9 rounded-lg border-red-200 bg-card text-red-700 hover:bg-red-100"
+                  className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 hover:bg-red-100"
                   onClick={() => void refetchCategories()}
                 >
                   Retry
@@ -620,8 +619,7 @@ export default function RequestPickupPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  size="sm"
-                  className="h-9 rounded-lg border-red-200 bg-card text-red-700 hover:bg-red-100"
+                  className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 hover:bg-red-100"
                   onClick={() => void fetchAreas()}
                 >
                   Retry

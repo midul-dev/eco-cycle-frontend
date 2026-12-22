@@ -55,7 +55,7 @@ function WasteCategoriesContent() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0 max-w-2xl space-y-4">
               <p className="text-sm font-medium text-muted-foreground">Waste categories</p>
-              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground lg:text-5xl">
+              <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 What we collect and how it is priced
               </h1>
               <p className="max-w-[54ch] text-base leading-relaxed text-muted-foreground">
@@ -93,8 +93,7 @@ function WasteCategoriesContent() {
             {hasQuery ? (
               <Button
                 variant="outline"
-                size="sm"
-                className="h-9 rounded-lg border-border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 onClick={() => setQuery("")}
               >
                 Clear search

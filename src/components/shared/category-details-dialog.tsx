@@ -2,7 +2,6 @@
 
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -32,10 +31,10 @@ export function CategoryDetailsDialog({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="sm:max-w-lg overflow-hidden p-0">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto border border-border bg-card p-0 shadow-sm sm:max-w-lg">
         {category ? (
           <>
-            <div className="aspect-[16/9] w-full overflow-hidden bg-muted">
+            <div className="aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-border bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={category.image}
@@ -44,55 +43,62 @@ export function CategoryDetailsDialog({
               />
             </div>
 
-            <div className="p-5 space-y-4">
+            <div className="space-y-4 p-5">
               <DialogHeader className="gap-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <DialogTitle className="text-xl font-semibold text-[#11221a]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pr-8">
+                  <DialogTitle className="text-xl font-semibold tracking-tight text-foreground">
                     {category.name}
                   </DialogTitle>
-                  <Badge className="bg-emerald-50 text-emerald-800 hover:bg-emerald-50 border border-emerald-200">
+                  <span className="inline-flex shrink-0 items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium tabular-nums text-emerald-800">
                     ${category.pricePerKg.toFixed(2)} / kg
-                  </Badge>
+                  </span>
                 </div>
-                <DialogDescription className="text-sm leading-relaxed">
+                <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
                   {category.description}
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-2">
+              <div className="space-y-2 border-t border-slate-100 pt-4">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Accepted Waste Examples
+                  Accepted waste examples
                 </p>
                 {category.examples.length > 0 ? (
                   <ul className="grid gap-1.5 sm:grid-cols-2">
                     {category.examples.map((example) => (
                       <li
                         key={example}
-                        className="flex items-center gap-2 rounded-lg bg-[#f3f6f3] px-3 py-1.5 text-sm text-[#1c3328]"
+                        className="flex min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-2 text-sm text-foreground"
                       >
-                        <CheckCircle2 className="size-3.5 shrink-0 text-emerald-700" />
+                        <CheckCircle2
+                          className="size-4 shrink-0 text-primary"
+                          strokeWidth={1.75}
+                        />
                         <span className="truncate">{example}</span>
                       </li>
                     ))}
                   </ul>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    Standard items matching this category are accepted.
+                    Standard items matching this category are accepted
                   </p>
                 )}
               </div>
 
-              <DialogFooter className="-mx-5 -mb-5 mt-2">
-                <Button variant="outline" onClick={onClose}>
+              <DialogFooter className="-mx-5 -mb-5 mt-2 gap-2 border-t border-border bg-muted/40 p-4 sm:p-5">
+                <Button
+                  variant="outline"
+                  className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-muted"
+                  onClick={onClose}
+                >
                   Close
                 </Button>
                 <Button
-                  className="bg-emerald-700 text-white hover:bg-emerald-800"
+                  className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                   nativeButton={false}
                   render={<Link href={pickupHref} onClick={onClose} />}
                 >
-                  Request Pickup
-                  <ArrowRight className="size-4" />
+                  Request pickup
+                  <ArrowRight className="size-4" strokeWidth={1.75} />
                 </Button>
               </DialogFooter>
             </div>
