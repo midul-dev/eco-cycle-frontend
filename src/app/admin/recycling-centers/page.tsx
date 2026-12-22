@@ -16,7 +16,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -157,135 +156,219 @@ export default function AdminRecyclingCentersPage() {
     }
   }
 
+  const activeCount = centers.filter((c) => c.isActive).length;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Recycling Centers</h1>
-          <p className="text-sm text-muted-foreground">
-            Manage partner processing facilities used by operators.
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Recycling centers
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Manage partner processing facilities used by operators
           </p>
         </div>
-        <Button onClick={openCreate} className="bg-emerald-600 text-white hover:bg-emerald-700">
-          <Plus className="size-4" />
-          Add Center
+        <Button
+          onClick={openCreate}
+          className="h-10 w-fit shrink-0 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Plus className="size-4" strokeWidth={1.75} />
+          Add center
         </Button>
       </div>
 
       {error ? (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 flex items-center justify-between gap-4">
-          <p className="text-sm text-destructive">{error}</p>
-          <Button variant="outline" size="sm" onClick={() => void fetchCenters()}>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-4">
+          <p className="text-sm text-red-700">{error}</p>
+          <Button
+            variant="outline"
+            className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-100"
+            onClick={() => void fetchCenters()}
+          >
             Retry
           </Button>
         </div>
       ) : null}
 
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Center Name</TableHead>
-              <TableHead>Address</TableHead>
-              <TableHead>City</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loading ? (
-              Array.from({ length: 4 }).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell>
-                    <Skeleton className="h-4 w-36" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-44" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-20" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-28" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-5 w-16 rounded-full" />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Skeleton className="ml-auto h-8 w-20" />
-                  </TableCell>
-                </TableRow>
-              ))
-            ) : centers.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={6} className="py-10 text-center text-muted-foreground">
-                  No recycling centers found. Click &quot;Add Center&quot; to create one.
-                </TableCell>
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        {!loading ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3.5">
+            <h2 className="text-sm font-semibold text-foreground">Partner facilities</h2>
+            <p className="font-mono text-xs tabular-nums text-muted-foreground">
+              {centers.length} {centers.length === 1 ? "center" : "centers"} · {activeCount} active
+            </p>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-3.5 w-28" />
+          </div>
+        )}
+
+        <div className="overflow-x-auto">
+          <Table className="min-w-[740px]">
+            <TableHeader className="bg-muted/50">
+              <TableRow className="border-border hover:bg-transparent">
+                <TableHead className="px-5 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Center name
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Address
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  City
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Phone
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Status
+                </TableHead>
+                <TableHead className="px-5 py-3 text-right text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Actions
+                </TableHead>
               </TableRow>
-            ) : (
-              centers.map((center) => (
-                <TableRow key={center._id}>
-                  <TableCell className="font-medium">{center.name}</TableCell>
-                  <TableCell className="max-w-xs text-muted-foreground">{center.address}</TableCell>
-                  <TableCell>{center.city}</TableCell>
-                  <TableCell>{center.phone || "—"}</TableCell>
-                  <TableCell>
-                    <Badge variant={center.isActive ? "default" : "secondary"}>
-                      {center.isActive ? "Active" : "Inactive"}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="inline-flex items-center gap-1">
-                      <Button variant="ghost" size="icon-sm" onClick={() => openEdit(center)}>
-                        <Pencil className="size-4" />
-                        <span className="sr-only">Edit {center.name}</span>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => setDeleteTarget(center)}
-                      >
-                        <Trash2 className="size-4" />
-                        <span className="sr-only">Delete {center.name}</span>
-                      </Button>
-                    </div>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                Array.from({ length: 4 }).map((_, index) => (
+                  <TableRow key={index} className="border-slate-100">
+                    <TableCell className="px-5 py-3.5">
+                      <Skeleton className="h-4 w-36" />
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <Skeleton className="h-4 w-44" />
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <Skeleton className="h-4 w-20" />
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <Skeleton className="h-4 w-28" />
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <Skeleton className="h-6 w-16 rounded-md" />
+                    </TableCell>
+                    <TableCell className="px-5 py-3.5 text-right">
+                      <Skeleton className="ml-auto h-8 w-20 rounded-lg" />
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : centers.length === 0 ? (
+                <TableRow className="hover:bg-transparent">
+                  <TableCell colSpan={6} className="px-5 py-14 text-center">
+                    <p className="text-sm font-medium text-foreground">No recycling centers yet</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Register your first processing facility to track recycled material output
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={openCreate}
+                      className="mt-4 h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                    >
+                      <Plus className="size-4" strokeWidth={1.75} />
+                      Add center
+                    </Button>
                   </TableCell>
                 </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+              ) : (
+                centers.map((center) => (
+                  <TableRow
+                    key={center._id}
+                    className="border-slate-100 transition-colors hover:bg-muted/40"
+                  >
+                    <TableCell className="px-5 py-3.5 text-sm font-medium text-foreground">
+                      {center.name}
+                    </TableCell>
+                    <TableCell className="max-w-xs px-4 py-3.5 text-sm text-muted-foreground">
+                      <span className="line-clamp-1">{center.address}</span>
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5 text-sm text-foreground">
+                      {center.city}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap px-4 py-3.5 text-sm tabular-nums text-muted-foreground">
+                      {center.phone || "—"}
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <span
+                        className={
+                          center.isActive
+                            ? "inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800"
+                            : "inline-flex items-center rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                        }
+                      >
+                        {center.isActive ? "Active" : "Inactive"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-5 py-3.5 text-right">
+                      <div className="inline-flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="size-10 rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                          onClick={() => openEdit(center)}
+                        >
+                          <Pencil className="size-4" strokeWidth={1.75} />
+                          <span className="sr-only">Edit {center.name}</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="size-10 rounded-lg text-muted-foreground transition-colors hover:bg-red-50 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring"
+                          onClick={() => setDeleteTarget(center)}
+                        >
+                          <Trash2 className="size-4" strokeWidth={1.75} />
+                          <span className="sr-only">Delete {center.name}</span>
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="rounded-xl border border-border bg-card shadow-sm sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>
-              {editing ? "Edit Recycling Center" : "Create Recycling Center"}
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+              {editing ? "Edit recycling center" : "Create recycling center"}
             </DialogTitle>
-            <DialogDescription>
+            <DialogDescription className="text-sm text-muted-foreground">
               {editing
-                ? "Update the recycling center details below."
-                : "Register a new recycling facility."}
+                ? "Update the recycling center details below"
+                : "Register a new recycling facility"}
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
             <div className="space-y-1.5">
-              <Label htmlFor="center-name">Name</Label>
-              <Input id="center-name" placeholder="GreenLoop Facility" {...register("name")} />
+              <Label htmlFor="center-name" className="text-sm font-medium text-foreground">
+                Name <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="center-name"
+                placeholder="GreenLoop Facility"
+                className="h-10 rounded-lg border-border bg-card"
+                aria-invalid={Boolean(errors.name)}
+                {...register("name")}
+              />
               {errors.name ? (
                 <p className="text-xs text-destructive">{errors.name.message}</p>
               ) : null}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="center-address">Address</Label>
+              <Label htmlFor="center-address" className="text-sm font-medium text-foreground">
+                Address <span className="text-destructive">*</span>
+              </Label>
               <Input
                 id="center-address"
                 placeholder="Plot 12, Tejgaon Industrial Area"
+                className="h-10 rounded-lg border-border bg-card"
+                aria-invalid={Boolean(errors.address)}
                 {...register("address")}
               />
               {errors.address ? (
@@ -295,24 +378,41 @@ export default function AdminRecyclingCentersPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="center-city">City</Label>
-                <Input id="center-city" placeholder="Dhaka" {...register("city")} />
+                <Label htmlFor="center-city" className="text-sm font-medium text-foreground">
+                  City <span className="text-destructive">*</span>
+                </Label>
+                <Input
+                  id="center-city"
+                  placeholder="Dhaka"
+                  className="h-10 rounded-lg border-border bg-card"
+                  aria-invalid={Boolean(errors.city)}
+                  {...register("city")}
+                />
                 {errors.city ? (
                   <p className="text-xs text-destructive">{errors.city.message}</p>
                 ) : null}
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="center-phone">Phone (optional)</Label>
-                <Input id="center-phone" placeholder="+8801XXXXXXXXX" {...register("phone")} />
+                <Label htmlFor="center-phone" className="text-sm font-medium text-foreground">
+                  Phone (optional)
+                </Label>
+                <Input
+                  id="center-phone"
+                  placeholder="+8801XXXXXXXXX"
+                  className="h-10 rounded-lg border-border bg-card tabular-nums"
+                  {...register("phone")}
+                />
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
-              <div>
-                <Label htmlFor="center-active">Active</Label>
+            <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
+              <div className="min-w-0 space-y-0.5">
+                <Label htmlFor="center-active" className="text-sm font-medium text-foreground">
+                  Active
+                </Label>
                 <p className="text-xs text-muted-foreground">
-                  Inactive centers cannot be selected for new recycling logs.
+                  Inactive centers cannot be selected for new recycling logs
                 </p>
               </div>
               <Controller
@@ -328,16 +428,21 @@ export default function AdminRecyclingCentersPage() {
               />
             </div>
 
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+            <DialogFooter className="gap-2 border-t border-slate-100 pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                onClick={() => setDialogOpen(false)}
+              >
                 Cancel
               </Button>
               <Button
                 type="submit"
-                className="bg-emerald-600 text-white hover:bg-emerald-700"
+                className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Saving..." : editing ? "Save Changes" : "Create Center"}
+                {isSubmitting ? "Saving..." : editing ? "Save changes" : "Create center"}
               </Button>
             </DialogFooter>
           </form>
@@ -350,18 +455,26 @@ export default function AdminRecyclingCentersPage() {
           if (!open) setDeleteTarget(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-xl border border-border bg-card shadow-sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete or deactivate recycling center?</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+              Delete or deactivate recycling center?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm text-muted-foreground">
               &quot;{deleteTarget?.name}&quot; will be permanently deleted if unused, or deactivated
               if referenced by existing recycling records.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+          <AlertDialogFooter className="gap-2">
+            <AlertDialogCancel
+              disabled={deleting}
+              className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              Cancel
+            </AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
+              className="h-10 rounded-lg bg-destructive px-4 text-sm font-medium text-white transition-colors hover:bg-red-800"
               onClick={() => void confirmDelete()}
               disabled={deleting}
             >
