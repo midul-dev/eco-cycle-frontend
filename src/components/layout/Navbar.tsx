@@ -50,7 +50,12 @@ export function Navbar() {
   const user = session?.user;
   const role = user ? normalizeRole(user.role) : null;
   const dashboardHref = role ? getDashboardPathByRole(role) : "/dashboard";
-  const profileHref = role === "CUSTOMER" ? "/dashboard/profile" : dashboardHref;
+  const profileHref =
+    role === "CUSTOMER"
+      ? "/dashboard/profile"
+      : role === "OPERATOR"
+        ? "/operator/profile"
+        : dashboardHref;
   const loginHref =
     pathname && pathname !== "/" && pathname !== "/login" && pathname !== "/register"
       ? `/login?callbackUrl=${encodeURIComponent(pathname)}`

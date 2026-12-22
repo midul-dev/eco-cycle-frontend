@@ -14,6 +14,7 @@ import {
   LogOut,
   Menu,
   Recycle,
+  User,
   X,
 } from "lucide-react";
 import { cn } from "cn";
@@ -45,6 +46,7 @@ const NAV_ITEMS = [
   { href: "/operator/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/operator/requests", label: "Assigned requests", icon: ClipboardList },
   { href: "/operator/recycling", label: "Recycling", icon: Recycle },
+  { href: "/operator/profile", label: "Profile", icon: User },
 ];
 
 function getInitials(name?: string | null): string {
@@ -217,6 +219,10 @@ export function OperatorShell({ user, children }: OperatorShellProps) {
                   </DropdownMenuLabel>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem render={<Link href="/operator/profile" />}>
+                  <User className="size-4 text-muted-foreground" strokeWidth={1.75} />
+                  Profile
+                </DropdownMenuItem>
                 <DropdownMenuItem render={<Link href="/operator/dashboard" />}>
                   <LayoutDashboard className="size-4 text-muted-foreground" strokeWidth={1.75} />
                   Overview
