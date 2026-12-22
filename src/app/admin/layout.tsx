@@ -10,6 +10,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       user={{
         name: session.user.name,
         email: session.user.email,
+        image: session.user.image ?? null,
       }}
     >
       {children}
