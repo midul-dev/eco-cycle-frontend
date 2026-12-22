@@ -20,7 +20,7 @@ const QUICK_PROMPTS = [
 
 const INITIAL_MESSAGE: ChatMessage = {
   role: "model",
-  text: "Hi! I am the Eco Cycle Recycling Assistant. Ask me about waste categories, recycling preparation, or how pickups work.",
+  text: "Ask about waste categories, recycling preparation, or how Eco Cycle pickups work.",
 };
 
 const OPEN_ECO_CHAT_EVENT = "eco-chat:open";
@@ -88,34 +88,36 @@ export function EcoChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5">
       {open ? (
         <div
           role="dialog"
           aria-label="Eco Cycle Recycling Assistant"
-          className="flex h-[460px] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-[#d6e0d7] bg-white shadow-xl"
+          className="flex h-[min(460px,calc(100dvh-6rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:w-[calc(100vw-2.5rem)]"
         >
-          <div className="flex items-center justify-between bg-[#122a1f] px-4 py-3 text-white">
-            <div className="flex items-center gap-2.5">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                <Bot className="size-4" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold leading-none">Eco Assistant</p>
-                <p className="mt-1 text-[11px] text-emerald-200">Recycling &amp; workflow guide</p>
+          <div className="flex items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <Bot className="size-4 shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold leading-none text-foreground">
+                  Eco Assistant
+                </p>
+                <p className="mt-1 truncate text-xs text-muted-foreground">
+                  Recycling and workflow guide
+                </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-md p-1 text-emerald-100 hover:bg-white/10 hover:text-white"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Close chat"
             >
-              <X className="size-4" />
+              <X className="size-4" strokeWidth={1.75} />
             </button>
           </div>
 
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#f7f8f5] p-3.5">
+          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-background p-4">
             {messages.map((message, index) => (
               <div
                 key={`${message.role}-${index}`}
@@ -126,10 +128,10 @@ export function EcoChatWidget() {
               >
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed whitespace-pre-wrap",
+                    "max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-wrap",
                     message.role === "user"
-                      ? "bg-emerald-700 text-white rounded-br-sm"
-                      : "bg-white border border-[#e0e6e0] text-[#11221a] rounded-bl-sm",
+                      ? "rounded-br-sm bg-primary text-primary-foreground"
+                      : "rounded-bl-sm border border-border bg-card text-foreground",
                   )}
                 >
                   {message.text}
@@ -144,7 +146,7 @@ export function EcoChatWidget() {
                     key={prompt}
                     type="button"
                     onClick={() => void sendMessage(prompt)}
-                    className="rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] text-emerald-800 hover:bg-emerald-50 transition-colors"
+                    className="rounded-lg border border-border bg-card px-3 py-1.5 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {prompt}
                   </button>
@@ -154,36 +156,39 @@ export function EcoChatWidget() {
 
             {sending ? (
               <div className="flex justify-start">
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-[#e0e6e0] bg-white px-3.5 py-2 text-xs text-muted-foreground">
-                  <Loader2 className="size-3.5 animate-spin text-emerald-700" />
+                <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs text-muted-foreground">
+                  <Loader2 className="size-3.5 animate-spin text-primary" strokeWidth={1.75} />
                   Thinking...
                 </div>
               </div>
             ) : null}
 
             {error ? (
-              <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+              <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
                 {error}
               </div>
             ) : null}
           </div>
 
-          <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t bg-white p-3">
+          <form
+            onSubmit={handleSubmit}
+            className="flex items-center gap-2 border-t border-border bg-card p-3"
+          >
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a recycling question..."
-              className="h-9 text-xs"
+              placeholder="Ask a recycling question"
+              className="h-10 rounded-lg border-border bg-card text-sm"
               disabled={sending}
             />
             <Button
               type="submit"
-              size="icon-sm"
-              className="size-9 shrink-0 bg-emerald-700 text-white hover:bg-emerald-800"
+              size="icon"
+              className="size-10 shrink-0 rounded-lg bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               disabled={sending || !input.trim()}
               aria-label="Send message"
             >
-              <Send className="size-4" />
+              <Send className="size-4" strokeWidth={1.75} />
             </Button>
           </form>
         </div>
@@ -192,10 +197,14 @@ export function EcoChatWidget() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-12 items-center gap-2 rounded-full bg-emerald-700 px-4 text-sm font-medium text-white shadow-lg transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/50"
+        className="flex h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         aria-label={open ? "Close Eco Assistant" : "Open Eco Assistant"}
       >
-        {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
+        {open ? (
+          <X className="size-4" strokeWidth={1.75} />
+        ) : (
+          <MessageCircle className="size-4" strokeWidth={1.75} />
+        )}
         <span className="hidden sm:inline">{open ? "Close" : "Eco Assistant"}</span>
       </button>
     </div>
