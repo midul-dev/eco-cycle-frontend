@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ImagePlus, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, type ChangeEvent } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import {
@@ -16,7 +16,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -81,7 +80,6 @@ export default function AdminCategoriesPage() {
     handleSubmit,
     reset,
     setValue,
-    watch,
     formState: { errors, isSubmitting },
   } = useForm<CategoryFormValues>({
     resolver: zodResolver(categoryFormSchema),
@@ -95,7 +93,7 @@ export default function AdminCategoriesPage() {
     },
   });
 
-  const imageUrl = watch("image");
+  const imageUrl = useWatch({ control, name: "image" });
 
   const fetchCategories = useCallback(async () => {
     setLoading(true);
@@ -225,156 +223,236 @@ export default function AdminCategoriesPage() {
     }
   }
 
+  const activeCount = categories.filter((c) => c.isActive).length;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Waste Categories</h1>
-          <p className="text-sm text-muted-foreground">
-            Manage accepted waste types, pricing per kg, and images.
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            Waste categories
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Manage accepted waste types, pricing per kg, and images
           </p>
         </div>
-        <Button onClick={openCreate} className="bg-emerald-600 text-white hover:bg-emerald-700">
-          <Plus className="size-4" />
-          Add Category
+        <Button
+          onClick={openCreate}
+          className="h-10 w-fit shrink-0 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <Plus className="size-4" strokeWidth={1.75} />
+          Add category
         </Button>
       </div>
 
       {error ? (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 flex items-center justify-between gap-4">
-          <p className="text-sm text-destructive">{error}</p>
-          <Button variant="outline" size="sm" onClick={() => void fetchCategories()}>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-4">
+          <p className="text-sm text-red-700">{error}</p>
+          <Button
+            variant="outline"
+            className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 transition-colors hover:bg-red-100"
+            onClick={() => void fetchCategories()}
+          >
             Retry
           </Button>
         </div>
       ) : null}
 
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Category</TableHead>
-              <TableHead>Examples</TableHead>
-              <TableHead>Price / kg</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loading ? (
-              Array.from({ length: 4 }).map((_, index) => (
-                <TableRow key={index}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <Skeleton className="size-10 rounded-lg" />
-                      <Skeleton className="h-4 w-32" />
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-44" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-4 w-16" />
-                  </TableCell>
-                  <TableCell>
-                    <Skeleton className="h-5 w-16 rounded-full" />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Skeleton className="ml-auto h-8 w-20" />
-                  </TableCell>
-                </TableRow>
-              ))
-            ) : categories.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={5} className="py-10 text-center text-muted-foreground">
-                  No waste categories found. Click &quot;Add Category&quot; to create one.
-                </TableCell>
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        {!loading ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-5 py-3.5">
+            <h2 className="text-sm font-semibold text-foreground">Category catalog</h2>
+            <p className="font-mono text-xs tabular-nums text-muted-foreground">
+              {categories.length} {categories.length === 1 ? "category" : "categories"} ·{" "}
+              {activeCount} active
+            </p>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-3.5 w-32" />
+          </div>
+        )}
+
+        <div className="overflow-x-auto">
+          <Table className="min-w-[680px]">
+            <TableHeader className="bg-muted/50">
+              <TableRow className="border-border hover:bg-transparent">
+                <TableHead className="px-5 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Category
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Examples
+                </TableHead>
+                <TableHead className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Price / kg
+                </TableHead>
+                <TableHead className="px-4 py-3 text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Status
+                </TableHead>
+                <TableHead className="px-5 py-3 text-right text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Actions
+                </TableHead>
               </TableRow>
-            ) : (
-              categories.map((category) => (
-                <TableRow key={category._id}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={category.image}
-                        alt={category.name}
-                        className="size-10 rounded-lg border object-cover shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <p className="font-medium truncate">{category.name}</p>
-                        <p className="text-xs text-muted-foreground line-clamp-1 max-w-xs">
-                          {category.description}
-                        </p>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                Array.from({ length: 4 }).map((_, index) => (
+                  <TableRow key={index} className="border-slate-100">
+                    <TableCell className="px-5 py-3.5">
+                      <div className="flex items-center gap-3">
+                        <Skeleton className="size-10 shrink-0 rounded-lg" />
+                        <div className="space-y-1.5">
+                          <Skeleton className="h-4 w-28" />
+                          <Skeleton className="h-3 w-44" />
+                        </div>
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="max-w-xs text-sm text-muted-foreground">
-                    {category.examples.length > 0 ? category.examples.join(", ") : "—"}
-                  </TableCell>
-                  <TableCell className="font-medium">${category.pricePerKg.toFixed(2)}</TableCell>
-                  <TableCell>
-                    <Badge variant={category.isActive ? "default" : "secondary"}>
-                      {category.isActive ? "Active" : "Inactive"}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="inline-flex items-center gap-1">
-                      <Button variant="ghost" size="icon-sm" onClick={() => openEdit(category)}>
-                        <Pencil className="size-4" />
-                        <span className="sr-only">Edit {category.name}</span>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => setDeleteTarget(category)}
-                      >
-                        <Trash2 className="size-4" />
-                        <span className="sr-only">Delete {category.name}</span>
-                      </Button>
-                    </div>
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <Skeleton className="h-4 w-40" />
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5 text-right">
+                      <Skeleton className="ml-auto h-4 w-14" />
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <Skeleton className="h-6 w-16 rounded-md" />
+                    </TableCell>
+                    <TableCell className="px-5 py-3.5 text-right">
+                      <Skeleton className="ml-auto h-8 w-20 rounded-lg" />
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : categories.length === 0 ? (
+                <TableRow className="hover:bg-transparent">
+                  <TableCell colSpan={5} className="px-5 py-14 text-center">
+                    <p className="text-sm font-medium text-foreground">No waste categories yet</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Add your first accepted waste type to start collecting pickups
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={openCreate}
+                      className="mt-4 h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                    >
+                      <Plus className="size-4" strokeWidth={1.75} />
+                      Add category
+                    </Button>
                   </TableCell>
                 </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+              ) : (
+                categories.map((category) => (
+                  <TableRow
+                    key={category._id}
+                    className="border-slate-100 transition-colors hover:bg-muted/40"
+                  >
+                    <TableCell className="px-5 py-3.5">
+                      <div className="flex items-center gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={category.image}
+                          alt={category.name}
+                          className="size-10 shrink-0 rounded-lg border border-border object-cover"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-foreground">
+                            {category.name}
+                          </p>
+                          <p className="max-w-xs line-clamp-1 text-xs text-muted-foreground">
+                            {category.description}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="max-w-xs px-4 py-3.5 text-sm text-muted-foreground">
+                      {category.examples.length > 0 ? (
+                        <span className="line-clamp-2">{category.examples.join(", ")}</span>
+                      ) : (
+                        "—"
+                      )}
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5 text-right text-sm font-medium tabular-nums text-foreground">
+                      ${category.pricePerKg.toFixed(2)}
+                    </TableCell>
+                    <TableCell className="px-4 py-3.5">
+                      <span
+                        className={
+                          category.isActive
+                            ? "inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800"
+                            : "inline-flex items-center rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"
+                        }
+                      >
+                        {category.isActive ? "Active" : "Inactive"}
+                      </span>
+                    </TableCell>
+                    <TableCell className="px-5 py-3.5 text-right">
+                      <div className="inline-flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="size-10 rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                          onClick={() => openEdit(category)}
+                        >
+                          <Pencil className="size-4" strokeWidth={1.75} />
+                          <span className="sr-only">Edit {category.name}</span>
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="size-10 rounded-lg text-muted-foreground transition-colors hover:bg-red-50 hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring"
+                          onClick={() => setDeleteTarget(category)}
+                        >
+                          <Trash2 className="size-4" strokeWidth={1.75} />
+                          <span className="sr-only">Delete {category.name}</span>
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="rounded-xl border border-border bg-card shadow-sm sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>{editing ? "Edit Category" : "Create Category"}</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+              {editing ? "Edit category" : "Create category"}
+            </DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground">
               {editing
-                ? "Update the waste category details below."
-                : "Add a new waste category with an uploaded image and rate per kg."}
+                ? "Update the waste category details below"
+                : "Add a new waste category with an image and rate per kg"}
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
             <div className="space-y-2">
-              <Label>Category Image</Label>
+              <Label className="text-sm font-medium text-foreground">
+                Category image <span className="text-destructive">*</span>
+              </Label>
               <div className="flex items-center gap-4">
                 {imageUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={imageUrl}
                     alt="Category preview"
-                    className="size-16 rounded-lg border object-cover shrink-0"
+                    className="size-16 shrink-0 rounded-lg border border-border object-cover"
                   />
                 ) : (
-                  <div className="flex size-16 items-center justify-center rounded-lg border border-dashed text-muted-foreground shrink-0">
-                    <ImagePlus className="size-5" />
+                  <div className="flex size-16 shrink-0 items-center justify-center rounded-lg border border-dashed border-border bg-muted/40 text-muted-foreground">
+                    <ImagePlus className="size-5" strokeWidth={1.75} />
                   </div>
                 )}
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1.5">
                   <Label
                     htmlFor="category-image-upload"
-                    className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border bg-background px-3 text-xs font-medium hover:bg-muted"
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-within:ring-2 focus-within:ring-ring"
                   >
-                    {uploading ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                    {uploading ? (
+                      <Loader2 className="size-4 animate-spin text-muted-foreground" strokeWidth={1.75} />
+                    ) : null}
                     {uploading ? "Uploading..." : imageUrl ? "Replace image" : "Upload image"}
                   </Label>
                   <input
@@ -385,7 +463,7 @@ export default function AdminCategoriesPage() {
                     disabled={uploading}
                     onChange={(e) => void handleImageChange(e)}
                   />
-                  <p className="text-xs text-muted-foreground">JPG, PNG, or WEBP up to 5MB</p>
+                  <p className="text-xs text-muted-foreground">JPG, PNG, or WEBP up to 5 MB</p>
                 </div>
               </div>
               {errors.image ? (
@@ -395,20 +473,32 @@ export default function AdminCategoriesPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="cat-name">Name</Label>
-                <Input id="cat-name" placeholder="Plastic" {...register("name")} />
+                <Label htmlFor="cat-name" className="text-sm font-medium text-foreground">
+                  Name <span className="text-destructive">*</span>
+                </Label>
+                <Input
+                  id="cat-name"
+                  placeholder="Plastic"
+                  className="h-10 rounded-lg border-border bg-card"
+                  aria-invalid={Boolean(errors.name)}
+                  {...register("name")}
+                />
                 {errors.name ? (
                   <p className="text-xs text-destructive">{errors.name.message}</p>
                 ) : null}
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="cat-price">Price per kg ($)</Label>
+                <Label htmlFor="cat-price" className="text-sm font-medium text-foreground">
+                  Price per kg ($) <span className="text-destructive">*</span>
+                </Label>
                 <Input
                   id="cat-price"
                   type="number"
                   step="0.01"
                   min="0"
+                  className="h-10 rounded-lg border-border bg-card tabular-nums"
+                  aria-invalid={Boolean(errors.pricePerKg)}
                   {...register("pricePerKg", { valueAsNumber: true })}
                 />
                 {errors.pricePerKg ? (
@@ -418,11 +508,15 @@ export default function AdminCategoriesPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cat-description">Description</Label>
+              <Label htmlFor="cat-description" className="text-sm font-medium text-foreground">
+                Description <span className="text-destructive">*</span>
+              </Label>
               <Textarea
                 id="cat-description"
                 rows={3}
                 placeholder="Describe what waste is accepted under this category"
+                className="rounded-lg border-border bg-card"
+                aria-invalid={Boolean(errors.description)}
                 {...register("description")}
               />
               {errors.description ? (
@@ -431,19 +525,24 @@ export default function AdminCategoriesPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cat-examples">Examples (comma-separated)</Label>
+              <Label htmlFor="cat-examples" className="text-sm font-medium text-foreground">
+                Examples (comma-separated)
+              </Label>
               <Input
                 id="cat-examples"
                 placeholder="PET bottles, food containers, wrappers"
+                className="h-10 rounded-lg border-border bg-card"
                 {...register("examplesText")}
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border p-3">
-              <div>
-                <Label htmlFor="cat-active">Active</Label>
+            <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
+              <div className="min-w-0 space-y-0.5">
+                <Label htmlFor="cat-active" className="text-sm font-medium text-foreground">
+                  Active
+                </Label>
                 <p className="text-xs text-muted-foreground">
-                  Inactive categories are hidden from public pages and new requests.
+                  Inactive categories stay hidden from public pages and new requests
                 </p>
               </div>
               <Controller
@@ -459,16 +558,21 @@ export default function AdminCategoriesPage() {
               />
             </div>
 
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+            <DialogFooter className="gap-2 border-t border-slate-100 pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                onClick={() => setDialogOpen(false)}
+              >
                 Cancel
               </Button>
               <Button
                 type="submit"
-                className="bg-emerald-600 text-white hover:bg-emerald-700"
+                className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 disabled={isSubmitting || uploading}
               >
-                {isSubmitting ? "Saving..." : editing ? "Save Changes" : "Create Category"}
+                {isSubmitting ? "Saving..." : editing ? "Save changes" : "Create category"}
               </Button>
             </DialogFooter>
           </form>
@@ -481,18 +585,26 @@ export default function AdminCategoriesPage() {
           if (!open) setDeleteTarget(null);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="rounded-xl border border-border bg-card shadow-sm">
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete or deactivate category?</AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+              Delete or deactivate category?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm text-muted-foreground">
               &quot;{deleteTarget?.name}&quot; will be permanently deleted if unused, or deactivated
               if referenced by existing collection requests.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+          <AlertDialogFooter className="gap-2">
+            <AlertDialogCancel
+              disabled={deleting}
+              className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              Cancel
+            </AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
+              className="h-10 rounded-lg bg-destructive px-4 text-sm font-medium text-white transition-colors hover:bg-red-800"
               onClick={() => void confirmDelete()}
               disabled={deleting}
             >
