@@ -110,7 +110,10 @@ export default function AdminCategoriesPage() {
   }, []);
 
   useEffect(() => {
-    void fetchCategories();
+    const timer = setTimeout(() => {
+      void fetchCategories();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchCategories]);
 
   function openCreate() {
