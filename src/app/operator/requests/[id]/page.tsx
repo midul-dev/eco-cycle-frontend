@@ -234,8 +234,11 @@ export default function OperatorRequestDetailPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-4xl space-y-6">
-        <Skeleton className="h-8 w-52" />
-        <Skeleton className="h-36 w-full rounded-xl" />
+        <div className="space-y-2">
+          <Skeleton className="h-4 w-36" />
+          <Skeleton className="h-8 w-56" />
+        </div>
+        <Skeleton className="h-32 w-full rounded-xl" />
         <Skeleton className="h-64 w-full rounded-xl" />
       </div>
     );
@@ -246,16 +249,20 @@ export default function OperatorRequestDetailPage() {
       <div className="mx-auto max-w-2xl space-y-4">
         <Button
           variant="outline"
-          size="sm"
+          className="h-10 rounded-lg border-border bg-card px-4 text-sm font-medium text-foreground hover:bg-muted"
           nativeButton={false}
           render={<Link href="/operator/requests" />}
         >
-          <ArrowLeft className="size-4" />
-          Back to Assigned Requests
+          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          Back to assigned requests
         </Button>
-        <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-6 text-center space-y-3">
-          <p className="text-sm text-destructive">{error ?? "Request not found"}</p>
-          <Button variant="outline" size="sm" onClick={() => void fetchRequest()}>
+        <div className="space-y-3 rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+          <p className="text-sm text-red-700">{error ?? "Request not found"}</p>
+          <Button
+            variant="outline"
+            className="h-10 rounded-lg border-red-200 bg-card px-4 text-sm font-medium text-red-700 hover:bg-red-100"
+            onClick={() => void fetchRequest()}
+          >
             Retry
           </Button>
         </div>
@@ -267,132 +274,167 @@ export default function OperatorRequestDetailPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         <Link
           href="/operator/requests"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <ArrowLeft className="size-4" />
-          Back to Assigned Requests
+          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          Back to assigned requests
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-2xl font-semibold tracking-tight">{request.requestNumber}</h1>
-          <Badge variant="outline" className={getRequestStatusClassName(request.requestStatus)}>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-foreground sm:text-3xl">
+            {request.requestNumber}
+          </h1>
+          <Badge
+            variant="outline"
+            className={`rounded-md ${getRequestStatusClassName(request.requestStatus)}`}
+          >
             {formatStatusLabel(request.requestStatus)}
           </Badge>
-          <Badge variant="outline" className={getPaymentStatusClassName(request.paymentStatus)}>
+          <Badge
+            variant="outline"
+            className={`rounded-md ${getPaymentStatusClassName(request.paymentStatus)}`}
+          >
             Payment: {formatStatusLabel(request.paymentStatus)}
           </Badge>
         </div>
       </div>
 
       {/* Customer & Pickup Details */}
-      <div className="grid gap-4 rounded-xl border bg-card p-5 text-sm sm:grid-cols-2 lg:grid-cols-3">
-        <div>
-          <p className="text-xs text-muted-foreground">Customer</p>
-          <p className="mt-0.5 font-medium">{request.customer?.name ?? "Unknown"}</p>
-          <p className="text-xs text-muted-foreground">{request.customer?.email ?? ""}</p>
-          {request.customer?.phone ? (
-            <p className="text-xs text-muted-foreground">{request.customer.phone}</p>
-          ) : null}
+      <dl className="grid gap-4 rounded-xl border border-border bg-card p-5 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        <div className="min-w-0">
+          <dt className="text-xs text-muted-foreground">Customer</dt>
+          <dd className="mt-1 space-y-0.5">
+            <p className="font-medium text-foreground">{request.customer?.name ?? "Unknown"}</p>
+            {request.customer?.email ? (
+              <p className="break-all text-xs text-muted-foreground">{request.customer.email}</p>
+            ) : null}
+            {request.customer?.phone ? (
+              <p className="text-xs tabular-nums text-muted-foreground">{request.customer.phone}</p>
+            ) : null}
+          </dd>
         </div>
 
-        <div>
-          <p className="text-xs text-muted-foreground">Service Area</p>
-          <p className="mt-0.5 font-medium">{getServiceAreaLabel(request.serviceAreaId)}</p>
+        <div className="min-w-0">
+          <dt className="text-xs text-muted-foreground">Service area</dt>
+          <dd className="mt-1 font-medium text-foreground">
+            {getServiceAreaLabel(request.serviceAreaId)}
+          </dd>
         </div>
 
-        <div>
-          <p className="text-xs text-muted-foreground">Pickup Address</p>
-          <p className="mt-0.5 font-medium">{request.pickupAddress}</p>
+        <div className="min-w-0">
+          <dt className="text-xs text-muted-foreground">Pickup address</dt>
+          <dd className="mt-1 font-medium text-foreground">{request.pickupAddress}</dd>
         </div>
 
-        <div>
-          <p className="text-xs text-muted-foreground">Preferred Date &amp; Slot</p>
-          <p className="mt-0.5 font-medium">
+        <div className="min-w-0">
+          <dt className="text-xs text-muted-foreground">Preferred date and slot</dt>
+          <dd className="mt-1 font-medium tabular-nums text-foreground">
             {new Date(request.preferredDate).toLocaleDateString()} · {request.preferredTimeSlot}
-          </p>
+          </dd>
         </div>
 
         {request.scheduledDate ? (
-          <div>
-            <p className="text-xs text-muted-foreground">Confirmed Schedule</p>
-            <p className="mt-0.5 font-medium text-emerald-800">
+          <div className="min-w-0">
+            <dt className="text-xs text-muted-foreground">Confirmed schedule</dt>
+            <dd className="mt-1 font-medium tabular-nums text-primary">
               {new Date(request.scheduledDate).toLocaleDateString()} · {request.scheduledTimeSlot}
-            </p>
+            </dd>
           </div>
         ) : null}
 
         {request.additionalInstructions ? (
-          <div className="sm:col-span-2 lg:col-span-3 border-t pt-3">
-            <p className="text-xs text-muted-foreground">Customer Instructions</p>
-            <p className="mt-0.5">{request.additionalInstructions}</p>
+          <div className="min-w-0 border-t border-border pt-3 sm:col-span-2 lg:col-span-3">
+            <dt className="text-xs text-muted-foreground">Customer instructions</dt>
+            <dd className="mt-1 text-foreground">{request.additionalInstructions}</dd>
           </div>
         ) : null}
-      </div>
+      </dl>
 
       {/* Selected Waste Categories & Saved Unit Prices */}
-      <div className="rounded-xl border bg-card overflow-hidden">
-        <div className="border-b px-5 py-3.5">
-          <h2 className="text-sm font-semibold">Waste Categories &amp; Saved Rates</h2>
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <div className="border-b border-border px-5 py-3.5">
+          <h2 className="text-sm font-semibold text-foreground">
+            Waste categories and saved rates
+          </h2>
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Category</TableHead>
-              <TableHead>Unit Price (Locked)</TableHead>
-              <TableHead>Est. Weight</TableHead>
-              <TableHead>Actual Weight</TableHead>
-              <TableHead className="text-right">Amount</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {request.items.map((item, idx) => {
-              const weight = item.actualWeightKg ?? item.estimatedWeightKg;
-              return (
-                <TableRow key={`${item.categoryId}-${idx}`}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      {item.wasteImage ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={item.wasteImage}
-                          alt={item.categoryName}
-                          className="size-10 rounded-lg border object-cover shrink-0"
-                        />
-                      ) : null}
-                      <div>
-                        <p className="font-medium">{item.categoryName}</p>
-                        {item.description ? (
-                          <p className="text-xs text-muted-foreground">{item.description}</p>
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-b border-border bg-muted/50 hover:bg-muted/50">
+                <TableHead className="px-5 py-3 text-xs font-medium text-muted-foreground">
+                  Category
+                </TableHead>
+                <TableHead className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+                  Locked rate
+                </TableHead>
+                <TableHead className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+                  Est. weight
+                </TableHead>
+                <TableHead className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+                  Actual weight
+                </TableHead>
+                <TableHead className="px-5 py-3 text-right text-xs font-medium text-muted-foreground">
+                  Amount
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {request.items.map((item, idx) => {
+                const weight = item.actualWeightKg ?? item.estimatedWeightKg;
+                return (
+                  <TableRow key={`${item.categoryId}-${idx}`} className="border-border">
+                    <TableCell className="px-5 py-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        {item.wasteImage ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={item.wasteImage}
+                            alt={item.categoryName}
+                            className="size-10 shrink-0 rounded-lg border border-border object-cover"
+                          />
                         ) : null}
+                        <div className="min-w-0">
+                          <p className="font-medium text-foreground">{item.categoryName}</p>
+                          {item.description ? (
+                            <p className="text-xs text-muted-foreground">{item.description}</p>
+                          ) : null}
+                        </div>
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>${item.unitPrice.toFixed(2)}/kg</TableCell>
-                  <TableCell>{item.estimatedWeightKg} kg</TableCell>
-                  <TableCell>
-                    {item.actualWeightKg !== null ? `${item.actualWeightKg} kg` : "—"}
-                  </TableCell>
-                  <TableCell className="text-right font-medium">
-                    ${(weight * item.unitPrice).toFixed(2)}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-        <div className="flex flex-col gap-2 border-t bg-muted/30 px-5 py-3.5 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            Estimated Fee: <strong>${request.estimatedFee.toFixed(2)}</strong>
-          </span>
-          <span>
-            Final Fee:{" "}
-            <strong className="text-emerald-800">
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-muted-foreground">
+                      ${item.unitPrice.toFixed(2)}/kg
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-muted-foreground">
+                      {item.estimatedWeightKg} kg
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-foreground">
+                      {item.actualWeightKg !== null ? `${item.actualWeightKg} kg` : "—"}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap px-5 py-3 text-right font-medium tabular-nums text-foreground">
+                      ${(weight * item.unitPrice).toFixed(2)}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-border bg-muted/40 px-5 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span className="text-muted-foreground">Estimated fee: </span>
+            <span className="font-medium tabular-nums text-foreground">
+              ${request.estimatedFee.toFixed(2)}
+            </span>
+          </div>
+          <div>
+            <span className="text-muted-foreground">Final fee: </span>
+            <span className="font-semibold tabular-nums text-foreground">
               {request.finalFee !== null ? `$${request.finalFee.toFixed(2)}` : "Pending collection"}
-            </strong>
-          </span>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -400,27 +442,31 @@ export default function OperatorRequestDetailPage() {
       {request.requestStatus === "APPROVED" ? (
         <form
           onSubmit={scheduleForm.handleSubmit(onScheduleSubmit)}
-          className="rounded-xl border border-emerald-200 bg-card p-6 space-y-5"
+          className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6"
           noValidate
         >
           <div className="flex items-start gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-              <CalendarCheck className="size-4" />
-            </span>
-            <div>
-              <h2 className="text-base font-semibold">Confirm Pickup Schedule</h2>
-              <p className="text-sm text-muted-foreground">
+            <CalendarCheck
+              className="mt-0.5 size-[18px] shrink-0 text-muted-foreground"
+              strokeWidth={1.75}
+            />
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-foreground">Confirm pickup schedule</h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 Lock in the pickup date and time slot. The customer will be notified.
               </p>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 border-t border-border pt-5 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="scheduled-date">Scheduled Date</Label>
+              <Label htmlFor="scheduled-date" className="text-sm font-medium text-foreground">
+                Scheduled date
+              </Label>
               <Input
                 id="scheduled-date"
                 type="date"
+                className="h-10 rounded-lg border-input bg-card tabular-nums"
                 {...scheduleForm.register("scheduledDate")}
               />
               {scheduleForm.formState.errors.scheduledDate ? (
@@ -431,10 +477,12 @@ export default function OperatorRequestDetailPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="scheduled-slot">Scheduled Time Slot</Label>
+              <Label htmlFor="scheduled-slot" className="text-sm font-medium text-foreground">
+                Scheduled time slot
+              </Label>
               <select
                 id="scheduled-slot"
-                className="flex h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+                className="flex h-10 w-full rounded-lg border border-input bg-card px-3 text-sm tabular-nums text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                 {...scheduleForm.register("scheduledTimeSlot")}
               >
                 {TIME_SLOTS.map((slot) => (
@@ -451,19 +499,19 @@ export default function OperatorRequestDetailPage() {
             </div>
           </div>
 
-          <div className="flex justify-end">
+          <div className="flex justify-end border-t border-border pt-5">
             <Button
               type="submit"
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               disabled={scheduleForm.formState.isSubmitting}
             >
               {scheduleForm.formState.isSubmitting ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
                   Confirming...
                 </>
               ) : (
-                "Confirm Pickup Schedule"
+                "Confirm pickup schedule"
               )}
             </Button>
           </div>
@@ -474,23 +522,24 @@ export default function OperatorRequestDetailPage() {
       {request.requestStatus === "SCHEDULED" ? (
         <form
           onSubmit={collectForm.handleSubmit(onCollectSubmit)}
-          className="rounded-xl border border-emerald-200 bg-card p-6 space-y-5"
+          className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6"
           noValidate
         >
           <div className="flex items-start gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-              <Scale className="size-4" />
-            </span>
-            <div>
-              <h2 className="text-base font-semibold">Record Waste Collection</h2>
-              <p className="text-sm text-muted-foreground">
+            <Scale
+              className="mt-0.5 size-[18px] shrink-0 text-muted-foreground"
+              strokeWidth={1.75}
+            />
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-foreground">Record waste collection</h2>
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 Enter actual weighed kilograms for each category. Unit prices are locked and the
-                final fee is calculated authoritatively on the backend.
+                final fee is calculated on the backend.
               </p>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-border border-y border-border">
             {collectFields.map((field, index) => {
               const watchedItem = watchedCollectItems[index];
               const weight = Number.isFinite(watchedItem?.actualWeightKg)
@@ -502,23 +551,29 @@ export default function OperatorRequestDetailPage() {
               return (
                 <div
                   key={field.id}
-                  className="grid gap-3 rounded-lg border bg-muted/20 p-4 sm:grid-cols-12 sm:items-end"
+                  className="grid gap-3 py-4 sm:grid-cols-12 sm:items-end"
                 >
-                  <div className="sm:col-span-5">
-                    <p className="font-medium text-sm">{field.categoryName}</p>
-                    <p className="text-xs text-muted-foreground">
+                  <div className="min-w-0 sm:col-span-5">
+                    <p className="text-sm font-medium text-foreground">{field.categoryName}</p>
+                    <p className="text-xs tabular-nums text-muted-foreground">
                       Saved rate: ${field.unitPrice.toFixed(2)}/kg · Est: {field.estimatedWeightKg}{" "}
                       kg
                     </p>
                   </div>
 
-                  <div className="sm:col-span-4 space-y-1">
-                    <Label htmlFor={`actual-weight-${index}`}>Actual Weight (kg)</Label>
+                  <div className="space-y-1.5 sm:col-span-4">
+                    <Label
+                      htmlFor={`actual-weight-${index}`}
+                      className="text-xs font-medium text-foreground"
+                    >
+                      Actual weight (kg)
+                    </Label>
                     <Input
                       id={`actual-weight-${index}`}
                       type="number"
                       step="0.1"
                       min="0"
+                      className="h-10 rounded-lg border-input bg-card tabular-nums"
                       {...collectForm.register(`items.${index}.actualWeightKg`, {
                         valueAsNumber: true,
                       })}
@@ -530,54 +585,63 @@ export default function OperatorRequestDetailPage() {
 
                   <div className="sm:col-span-3 sm:text-right">
                     <p className="text-xs text-muted-foreground">Preview</p>
-                    <p className="text-sm font-semibold">${subtotalPreview.toFixed(2)}</p>
+                    <p className="text-sm font-semibold tabular-nums text-foreground">
+                      ${subtotalPreview.toFixed(2)}
+                    </p>
                   </div>
                 </div>
               );
             })}
-          </div>
 
-          <div className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm">
-            <span className="text-emerald-900">
-              Estimated Final Fee Preview (read-only)
-            </span>
-            <span className="text-lg font-semibold text-emerald-950">
-              ${previewFinalFee.toFixed(2)}
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 py-4 text-sm">
+              <span className="font-medium text-foreground">
+                Estimated final fee preview (read-only)
+              </span>
+              <span className="text-lg font-semibold tabular-nums text-foreground">
+                ${previewFinalFee.toFixed(2)}
+              </span>
+            </div>
           </div>
 
           <div className="space-y-2">
-            <Label>Collection Proof Image (optional)</Label>
+            <Label className="text-sm font-medium text-foreground">
+              Collection proof image (optional)
+            </Label>
             <div className="flex flex-wrap items-center gap-4">
               {watchedProofImage ? (
-                <div className="relative">
+                <div className="relative shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={watchedProofImage}
                     alt="Collection proof preview"
-                    className="size-16 rounded-lg border object-cover"
+                    className="size-16 rounded-lg border border-border object-cover"
                   />
                   <button
                     type="button"
                     onClick={() => collectForm.setValue("collectionProofImage", "")}
-                    className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-destructive text-white"
+                    className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-destructive text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label="Remove proof image"
                   >
-                    <X className="size-3" />
+                    <X className="size-3" strokeWidth={1.75} />
                   </button>
                 </div>
               ) : (
-                <div className="flex size-16 items-center justify-center rounded-lg border border-dashed text-muted-foreground">
-                  <ImagePlus className="size-5" />
+                <div className="flex size-16 shrink-0 items-center justify-center rounded-lg border border-dashed border-border text-muted-foreground">
+                  <ImagePlus className="size-5" strokeWidth={1.75} />
                 </div>
               )}
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <Label
                   htmlFor="collection-proof-upload"
-                  className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg border bg-background px-3 text-xs font-medium hover:bg-muted"
+                  className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
-                  {uploadingProof ? <Loader2 className="size-3.5 animate-spin" /> : null}
+                  {uploadingProof ? (
+                    <Loader2
+                      className="size-4 animate-spin text-muted-foreground"
+                      strokeWidth={1.75}
+                    />
+                  ) : null}
                   {uploadingProof
                     ? "Uploading..."
                     : watchedProofImage
@@ -598,28 +662,31 @@ export default function OperatorRequestDetailPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="collection-notes">Collection Notes (optional)</Label>
+            <Label htmlFor="collection-notes" className="text-sm font-medium text-foreground">
+              Collection notes (optional)
+            </Label>
             <Textarea
               id="collection-notes"
               rows={3}
+              className="rounded-lg border-input bg-card"
               placeholder="Notes on waste condition, weighing, or pickup handoff"
               {...collectForm.register("collectionNotes")}
             />
           </div>
 
-          <div className="flex justify-end">
+          <div className="flex justify-end border-t border-border pt-5">
             <Button
               type="submit"
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               disabled={collectForm.formState.isSubmitting || uploadingProof}
             >
               {collectForm.formState.isSubmitting ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" />
+                  <Loader2 className="size-4 animate-spin" strokeWidth={1.75} />
                   Recording...
                 </>
               ) : (
-                "Record Collection & Finalize Fee"
+                "Record collection and finalize fee"
               )}
             </Button>
           </div>
@@ -628,40 +695,40 @@ export default function OperatorRequestDetailPage() {
 
       {/* Read-only Collection Summary (AWAITING_PAYMENT or later) */}
       {isPostCollection ? (
-        <div className="rounded-xl border bg-card p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold">Collection Summary</h2>
+        <div className="space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-foreground">Collection summary</h2>
               {request.collectedAt ? (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs tabular-nums text-muted-foreground">
                   Collected on {new Date(request.collectedAt).toLocaleString()}
                 </p>
               ) : null}
             </div>
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-right">
-              <p className="text-[11px] text-emerald-800">Backend Final Fee</p>
-              <p className="text-lg font-semibold text-emerald-950">
+            <div className="shrink-0 text-left sm:text-right">
+              <p className="text-xs text-muted-foreground">Backend final fee</p>
+              <p className="text-xl font-semibold tracking-tight tabular-nums text-foreground">
                 ${(request.finalFee ?? 0).toFixed(2)}
               </p>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 text-sm">
+          <div className="grid gap-5 text-sm sm:grid-cols-2">
             {request.collectionProofImage ? (
-              <div className="space-y-1.5">
-                <p className="text-xs text-muted-foreground">Collection Proof Image</p>
+              <div className="min-w-0 space-y-1.5">
+                <p className="text-xs text-muted-foreground">Collection proof image</p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={request.collectionProofImage}
                   alt="Collection proof"
-                  className="max-h-56 w-auto rounded-lg border object-cover"
+                  className="max-h-56 w-auto max-w-full rounded-lg border border-border object-cover"
                 />
               </div>
             ) : null}
 
-            <div className="space-y-1.5">
-              <p className="text-xs text-muted-foreground">Collection Notes</p>
-              <p className="rounded-lg bg-muted/40 p-3 text-sm">
+            <div className="min-w-0 space-y-1.5">
+              <p className="text-xs text-muted-foreground">Collection notes</p>
+              <p className="text-sm leading-relaxed text-foreground">
                 {request.collectionNotes || "No collection notes recorded."}
               </p>
             </div>
