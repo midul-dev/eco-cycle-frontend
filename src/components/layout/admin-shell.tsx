@@ -16,6 +16,7 @@ import {
   LogOut,
   MapPin,
   Menu,
+  User,
   Users,
   X,
 } from "lucide-react";
@@ -51,6 +52,7 @@ const NAV_ITEMS = [
   { href: "/admin/recycling-centers", label: "Recycling centers", icon: Building2 },
   { href: "/admin/operators", label: "Operators", icon: Users },
   { href: "/admin/requests", label: "Requests", icon: ClipboardList },
+  { href: "/admin/profile", label: "Profile", icon: User },
 ];
 
 function getInitials(name?: string | null): string {
@@ -223,6 +225,10 @@ export function AdminShell({ user, children }: AdminShellProps) {
                   </DropdownMenuLabel>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem render={<Link href="/admin/profile" />}>
+                  <User className="size-4 text-muted-foreground" strokeWidth={1.75} />
+                  Profile
+                </DropdownMenuItem>
                 <DropdownMenuItem render={<Link href="/admin/dashboard" />}>
                   <LayoutDashboard className="size-4 text-muted-foreground" strokeWidth={1.75} />
                   Dashboard

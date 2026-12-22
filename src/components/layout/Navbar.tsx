@@ -55,7 +55,9 @@ export function Navbar() {
       ? "/dashboard/profile"
       : role === "OPERATOR"
         ? "/operator/profile"
-        : dashboardHref;
+        : role === "ADMIN"
+          ? "/admin/profile"
+          : dashboardHref;
   const loginHref =
     pathname && pathname !== "/" && pathname !== "/login" && pathname !== "/register"
       ? `/login?callbackUrl=${encodeURIComponent(pathname)}`
